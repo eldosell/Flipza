@@ -1,2026 +1,1938 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Flipza — Casino Demo</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#07080d;--panel:#10131b;--panel2:#171b25;--border:#292f3c;
---purple:#7657ff;--purple2:#9d8cff;--green:#21d895;--red:#ff5069;
---gold:#e8b94d;--muted:#9298a8;--blue:#3298ff
+  <head>
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Flipza Demo</title>
+        <style>
+          :root{
+          --bg:#070b12;
+          --p:#0d141e;
+          --p2:#111b28;
+          --line:#26364a;
+          --txt:#f6f8fb;
+          --muted:#8e9caf;
+          --blue:#35a7ff;
+          --green:#27d47e;
+          --red:#ff5069;
+          --gold:#f5c451;
+          --purple:#9d75ff
+          }
+          *{
+          box-sizing:border-box
+          }
+          body{
+          margin:0;
+          background:radial-gradient(circle at 50% -10%,#18273e,#070b12 48%);
+          color:var(--txt);
+          font:650 15px Inter,system-ui,sans-serif
+          }
+          button,input,select{
+          font:inherit
+          }
+          button{
+          cursor:pointer
+          }
+          .top{
+          height:68px;
+          position:sticky;
+          top:0;
+          z-index:20;
+          background:#070b12ee;
+          backdrop-filter:blur(16px);
+          border-bottom:1px solid #1d2a3a;
+          display:flex;
+          align-items:center;
+          padding:0 25px;
+          gap:20px
+          }
+          .logo{
+          font-size:26px;
+          font-weight:950;
+          letter-spacing:-1.5px;
+          cursor:pointer
+          }
+          .logo i{
+          font-style:normal;
+          color:var(--blue)
+          }
+          nav{
+          display:flex;
+          gap:4px;
+          flex:1
+          }
+          nav button,.prof{
+          border:0;
+          background:transparent;
+          color:#9eabbc;
+          padding:10px 13px;
+          border-radius:9px
+          }
+          nav button:hover,.prof:hover{
+          background:#121b28;
+          color:#fff
+          }
+          .bal{
+          padding:9px 13px;
+          background:#0e1722;
+          border:1px solid #26364a;
+          border-radius:11px
+          }
+          .chip{
+          display:inline-block;
+          width:21px;
+          height:21px;
+          border-radius:50%;
+          background:#258ddd;
+          border:3px dashed white;
+          vertical-align:-5px;
+          margin-right:6px
+          }
+          main{
+          max-width:1250px;
+          margin:auto;
+          padding:30px 20px 70px
+          }
+          .head{
+          display:flex;
+          justify-content:space-between;
+          align-items:end;
+          gap:15px;
+          margin:15px 0 23px
+          }
+          .head h1{
+          margin:0 0 7px;
+          font-size:40px;
+          line-height:1;
+          font-weight:950;
+          letter-spacing:-2px
+          }
+          .head p{
+          margin:0;
+          color:var(--muted)
+          }
+          .demo{
+          font-size:11px;
+          color:#a9b5c6;
+          border:1px solid #39465b;
+          border-radius:9px;
+          padding:10px;
+          background:#101721
+          }
+          .grid{
+          display:grid;
+          grid-template-columns:repeat(4,1fr);
+          gap:15px
+          }
+          .game{
+          background:#0d141e;
+          border:1px solid #243247;
+          border-radius:17px;
+          overflow:hidden;
+          transition:.2s
+          }
+          .game:hover{
+          transform:translateY(-4px);
+          border-color:#3d6b9c
+          }
+          .art{
+          height:125px;
+          display:grid;
+          place-items:center;
+          font-weight:1000;
+          font-size:45px;
+          letter-spacing:-3px;
+          text-shadow:0 10px 30px #0008
+          }
+          .g1{
+          background:radial-gradient(circle,#0e7b55,#05291f)
+          }
+          .g2{
+          background:linear-gradient(#bfefff 0 42%,#17678f 43%)
+          }
+          .g3{
+          background:linear-gradient(135deg,#15263d,#0b604c)
+          }
+          .g4{
+          background:linear-gradient(135deg,#1c2140,#111a2c)
+          }
+          .g5{
+          background:linear-gradient(135deg,#3b2119,#10161e)
+          }
+          .g6{
+          background:linear-gradient(135deg,#191431,#3c2077)
+          }
+          .g7{
+          background:linear-gradient(135deg,#09262c,#102c50)
+          }
+          .g8{
+          background:radial-gradient(circle,#176b4a,#071f19)
+          }
+          .g9{
+          background:linear-gradient(135deg,#28152c,#4b2038)
+          }
+          .g10{
+          background:linear-gradient(135deg,#15223a,#101723)
+          }
+          .g11{
+          background:linear-gradient(135deg,#1e2941,#151c2b)
+          }
+          .game h3{
+          margin:13px 15px 3px
+          }
+          .game p{
+          margin:0 15px 15px;
+          color:var(--muted);
+          font-size:12px
+          }
+          .shell{
+          background:linear-gradient(145deg,#0d141e,#090f17);
+          border:1px solid #263448;
+          border-radius:21px;
+          padding:20px;
+          box-shadow:0 25px 70px #0006
+          }
+          .bar{
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:10px;
+          flex-wrap:wrap;
+          margin-bottom:17px
+          }
+          .controls{
+          display:flex;
+          gap:9px;
+          flex-wrap:wrap
+          }
+          .controls input,.controls select,.auth input{
+          background:#090f17;
+          border:1px solid #2a3749;
+          color:#fff;
+          padding:11px 12px;
+          border-radius:10px;
+          outline:0
+          }
+          .btn{
+          border:0;
+          border-radius:10px;
+          padding:11px 15px;
+          font-weight:900
+          }
+          .primary{
+          background:linear-gradient(135deg,#40b5ff,#1675d1);
+          color:#fff
+          }
+          .secondary{
+          background:#172231;
+          color:#fff;
+          border:1px solid #2b3b50
+          }
+          .danger{
+          background:#681d2c;
+          color:#fff
+          }
+          .ghost{
+          background:transparent;
+          color:#aab6c5;
+          border:1px solid #2b394c
+          }
+          .result{
+          text-align:center;
+          min-height:28px;
+          margin:14px 0;
+          font-size:17px;
+          font-weight:950
+          }
+          .win{
+          color:var(--green)
+          }
+          .lose{
+          color:var(--red)
+          }
+          .gold{
+          color:var(--gold)
+          }
+          .stats{
+          display:flex;
+          gap:8px;
+          flex-wrap:wrap
+          }
+          .stat{
+          font-size:12px;
+          color:#9eabbc;
+          border:1px solid #253347;
+          background:#0b121b;
+          padding:9px 12px;
+          border-radius:9px
+          }
+          .stat b{
+          color:#fff
+          }
+          /* blackjack */.felt{
+          background:radial-gradient(circle at 50% 40%,#0e7953,#06422e 60%,#03281d);
+          border:1px solid #24845f;
+          border-radius:20px;
+          min-height:570px;
+          padding:27px;
+          position:relative
+          }
+          .zone{
+          text-align:center
+          }
+          .label{
+          font-size:11px;
+          letter-spacing:2px;
+          color:#b0cbbf;
+          font-weight:950;
+          margin-bottom:11px
+          }
+          .cards{
+          display:flex;
+          justify-content:center;
+          gap:9px;
+          min-height:120px
+          }
+          .players{
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:14px;
+          margin-top:38px
+          }
+          .hand{
+          padding:12px;
+          border-radius:13px;
+          border:1px solid #ffffff12;
+          background:#001d1425;
+          text-align:center
+          }
+          .hand.active{
+          box-shadow:0 0 0 2px #4db6ff55
+          }
+          .card{
+          width:78px;
+          height:112px;
+          background:linear-gradient(145deg,#fff,#e8edf2);
+          border:1px solid #c8d0d8;
+          border-radius:10px;
+          color:#111923;
+          position:relative;
+          display:grid;
+          place-items:center;
+          box-shadow:0 8px 20px #0006;
+          animation:deal .45s both
+          }
+          .card.red{
+          color:#d61e45
+          }
+          .card .r{
+          position:absolute;
+          top:6px;
+          left:8px;
+          font-size:17px;
+          font-weight:950
+          }
+          .card .s{
+          position:absolute;
+          top:25px;
+          left:9px;
+          font-size:15px
+          }
+          .card .big{
+          font-size:42px
+          }
+          .back{
+          background:repeating-linear-gradient(45deg,#1a446f 0 6px,#285b86 6px 12px);
+          border:4px solid #f2f4f6
+          }
+          @keyframes deal{
+          from{
+          opacity:0;
+          transform:translate(-80px,-120px) rotate(-14deg) scale(.8)
+          }
+          to{
+          opacity:1;
+          transform:none
+          }
+          }
+          /* fishing */.fisharena{
+          height:590px;
+          position:relative;
+          overflow:hidden;
+          border:1px solid #3a708b;
+          border-radius:19px;
+          background:linear-gradient(#c9f1ff 0 40%,#49a8cc 41%,#07517c 100%)
+          }
+          .cloud{
+          position:absolute;
+          width:180px;
+          height:58px;
+          border-radius:50%;
+          background:#fff9
+          }
+          .c1{
+          left:8%;
+          top:7%
+          }
+          .c2{
+          right:10%;
+          top:12%;
+          width:210px
+          }
+          .pointer{
+          position:absolute;
+          z-index:4;
+          top:19px;
+          left:50%;
+          transform:translateX(-50%);
+          border-left:15px solid transparent;
+          border-right:15px solid transparent;
+          border-top:30px solid #ff5b70
+          }
+          .wheel{
+          position:absolute;
+          left:50%;
+          top:49%;
+          width:430px;
+          height:430px;
+          transform:translate(-50%,-50%);
+          border:13px solid #263b4e;
+          border-radius:50%;
+          background:repeating-conic-gradient(#e5f3f7 0 7.5deg,#8bbbc9 7.5deg 15deg);
+          box-shadow:0 18px 50px #001a2e66;
+          transition:transform 4.5s cubic-bezier(.12,.7,.12,1)
+          }
+          .wheel:after{
+          content:"";
+          position:absolute;
+          inset:43%;
+          border-radius:50%;
+          background:#dcecf3;
+          border:4px solid #7196a7
+          }
+          .center{
+          position:absolute;
+          z-index:5;
+          top:45%;
+          left:50%;
+          transform:translate(-50%,-50%);
+          font-size:20px;
+          text-align:center;
+          text-shadow:0 2px 5px #0008
+          }
+          .center small{
+          display:block;
+          font-size:10px;
+          letter-spacing:2px
+          }
+          .fishbuttons{
+          position:absolute;
+          z-index:6;
+          bottom:26px;
+          left:50%;
+          transform:translateX(-50%);
+          display:flex;
+          gap:9px
+          }
+          .fishbuttons button{
+          min-width:145px;
+          color:#fff;
+          border:2px solid #ffffff66;
+          border-radius:9px;
+          padding:14px;
+          font-weight:950
+          }
+          .blue{
+          background:#147bb8
+          }
+          .orange{
+          background:#df8508
+          }
+          .red{
+          background:#bf2e42
+          }
+          .catch{
+          animation:catch .8s ease-in-out 2
+          }
+          @keyframes catch{
+          50%{
+          filter:brightness(1.3);
+          transform:translate(-50%,-50%) scale(1.12)
+          }
+          }
+          /* other boards */.dice{
+          padding:55px 20px;
+          border-radius:19px;
+          background:linear-gradient(135deg,#101b2d,#092d26);
+          border:1px solid #28485a
+          }
+          .dnum{
+          text-align:center;
+          font-size:90px;
+          font-weight:1000
+          }
+          .multi{
+          text-align:center;
+          color:var(--gold);
+          font-size:30px;
+          font-weight:1000
+          }
+          .slider{
+          width:min(850px,100%);
+          display:block;
+          margin:18px auto;
+          accent-color:#39aaff
+          }
+          .tower{
+          display:grid;
+          grid-template-columns:repeat(10,1fr);
+          gap:7px;
+          max-width:760px;
+          margin:25px auto
+          }
+          .cell{
+          height:45px;
+          border:1px solid #2a3a50;
+          background:#172231;
+          border-radius:7px;
+          display:grid;
+          place-items:center;
+          font-size:11px;
+          color:#718095
+          }
+          .mine{
+          display:grid;
+          grid-template-columns:repeat(5,1fr);
+          gap:9px;
+          max-width:550px;
+          margin:25px auto
+          }
+          .mcell{
+          aspect-ratio:1;
+          border:1px solid #344257;
+          background:linear-gradient(145deg,#151f2d,#0d141d);
+          border-radius:11px
+          }
+          .mcell.safe{
+          background:#123d34
+          }
+          .mcell.boom{
+          background:#541d2a
+          }
+          .roulette{
+          display:grid;
+          place-items:center;
+          padding:30px
+          }
+          .rw{
+          width:350px;
+          height:350px;
+          border-radius:50%;
+          border:12px solid #303c4c;
+          background:conic-gradient(#b82035 0 9.73deg,#131a22 9.73deg 19.46deg,#b82035 19.46deg 29.19deg,#131a22 29.19deg 38.92deg,#b82035 38.92deg 48.65deg,#131a22 48.65deg 58.38deg,#b82035 58.38deg 68.11deg,#131a22 68.11deg 77.84deg,#b82035 77.84deg 87.57deg,#131a22 87.57deg 97.3deg,#b82035 97.3deg 107.03deg,#131a22 107.03deg 116.76deg,#b82035 116.76deg 126.49deg,#131a22 126.49deg 136.22deg,#b82035 136.22deg 145.95deg,#131a22 145.95deg 155.68deg,#b82035 155.68deg 165.41deg,#131a22 165.41deg 175.14deg,#b82035 175.14deg 184.87deg,#131a22 184.87deg 194.6deg,#b82035 194.6deg 204.33deg,#131a22 204.33deg 214.06deg,#b82035 214.06deg 223.79deg,#131a22 223.79deg 233.52deg,#b82035 233.52deg 243.25deg,#131a22 243.25deg 252.98deg,#b82035 252.98deg 262.71deg,#131a22 262.71deg 272.44deg,#b82035 272.44deg 282.17deg,#131a22 282.17deg 291.9deg,#b82035 291.9deg 301.63deg,#131a22 301.63deg 311.36deg,#b82035 311.36deg 321.09deg,#131a22 321.09deg 330.82deg,#b82035 330.82deg 340.55deg,#126b4a 340.55deg 360deg);
+          transition:transform 4s cubic-bezier(.1,.75,.1,1);
+          box-shadow:0 20px 60px #0008
+          }
+          .plinko{
+          position:relative;
+          width:min(700px,100%);
+          height:570px;
+          margin:20px auto;
+          background:#0c1521;
+          border:1px solid #2a3b50;
+          border-radius:18px;
+          overflow:hidden
+          }
+          .peg{
+          position:absolute;
+          width:8px;
+          height:8px;
+          background:#8190a3;
+          border-radius:50%
+          }
+          .ball{
+          position:absolute;
+          width:18px;
+          height:18px;
+          border-radius:50%;
+          background:#4db6ff;
+          box-shadow:0 0 20px #4db6ff99;
+          z-index:5
+          }
+          .slot{
+          position:absolute;
+          bottom:0;
+          height:42px;
+          border-top:2px solid #36506c;
+          display:grid;
+          place-items:center;
+          font-size:10px
+          }
+          .keno{
+          display:grid;
+          grid-template-columns:repeat(8,1fr);
+          gap:8px;
+          max-width:700px;
+          margin:20px auto
+          }
+          .kb{
+          aspect-ratio:1;
+          border-radius:50%;
+          border:1px solid #2d4057;
+          background:#131d2a;
+          color:#aab8c9
+          }
+          .kb.sel{
+          background:#174e7b;
+          border-color:#3db3ff;
+          color:#fff
+          }
+          .kb.hit{
+          background:#17633f;
+          border-color:#4de4a3;
+          color:#fff
+          }
+          .crash{
+          height:420px;
+          position:relative;
+          overflow:hidden;
+          border:1px solid #27445c;
+          border-radius:18px;
+          background:linear-gradient(160deg,#071923,#0a1b2d)
+          }
+          .cm{
+          position:absolute;
+          inset:0;
+          display:grid;
+          place-items:center;
+          font-size:78px;
+          font-weight:1000;
+          color:#64d9ff
+          }
+          .cm.bad{
+          color:#ff536b
+          }
+          .line{
+          position:absolute;
+          inset:0;
+          background:linear-gradient(transparent 84%,#ffffff09 85%);
+          clip-path:polygon(0 90%,12% 84%,24% 86%,36% 70%,48% 63%,60% 50%,72% 44%,84% 27%,100% 12%,100% 100%,0 100%)
+          }
+          .authwrap{
+          min-height:100vh;
+          display:grid;
+          place-items:center;
+          padding:20px
+          }
+          .auth{
+          width:min(420px,100%);
+          background:#0d141e;
+          border:1px solid #29374b;
+          border-radius:22px;
+          padding:32px;
+          box-shadow:0 25px 80px #0008
+          }
+          .auth h1{
+          margin:12px 0 6px;
+          font-size:34px
+          }
+          .auth p{
+          color:var(--muted)
+          }
+          .auth input{
+          width:100%;
+          margin:12px 0
+          }
+          .profile{
+          display:grid;
+          grid-template-columns:280px 1fr;
+          gap:17px
+          }
+          .side,.pmain{
+          background:#0d141e;
+          border:1px solid #263448;
+          border-radius:18px;
+          padding:20px
+          }
+          .avatar{
+          width:85px;
+          height:85px;
+          border-radius:50%;
+          display:grid;
+          place-items:center;
+          background:linear-gradient(135deg,#2f9ff1,#7b55e8);
+          font-size:30px;
+          font-weight:1000
+          }
+          .statgrid{
+          display:grid;
+          grid-template-columns:repeat(4,1fr);
+          gap:10px
+          }
+          .sc{
+          border:1px solid #263448;
+          background:#0b121b;
+          border-radius:12px;
+          padding:14px;
+          color:#8e9caf;
+          font-size:12px
+          }
+          .sc b{
+          display:block;
+          color:#fff;
+          font-size:22px;
+          margin-top:5px
+          }
+          .history{
+          margin-top:17px
+          }
+          .hr{
+          display:grid;
+          grid-template-columns:1fr 100px 100px 80px;
+          gap:10px;
+          padding:11px;
+          border-bottom:1px solid #202d3d;
+          font-size:12px
+          }
+          .toast{
+          position:fixed;
+          right:18px;
+          bottom:18px;
+          padding:13px 16px;
+          border:1px solid #35455a;
+          background:#111a25;
+          border-radius:11px;
+          opacity:0;
+          transform:translateY(8px);
+          transition:.2s;
+          z-index:99
+          }
+          .toast.show{
+          opacity:1;
+          transform:none
+          }
+          @media(max-width:900px){
+          .grid{
+          grid-template-columns:repeat(2,1fr)
+          }
+          .players{
+          grid-template-columns:1fr
+          }
+          .profile{
+          grid-template-columns:1fr
+          }
+          .statgrid{
+          grid-template-columns:repeat(2,1fr)
+          }
+          }
+          @media(max-width:600px){
+          .grid{
+          grid-template-columns:1fr
+          }
+          .nav{
+          display:none
+          }
+          .head{
+          align-items:start;
+          flex-direction:column
+          }
+          .fisharena{
+          height:540px
+          }
+          .wheel{
+          width:290px;
+          height:290px
+          }
+          .fishbuttons{
+          width:100%;
+          justify-content:center
+          }
+          .fishbuttons button{
+          min-width:0;
+          padding:11px 8px;
+          font-size:10px
+          }
+          .rw{
+          width:290px;
+          height:290px
+          }
+          .keno{
+          grid-template-columns:repeat(5,1fr)
+          }
+          .card{
+          width:66px;
+          height:98px
+          }
+          }
+        </style>
+      </head>
+      <body>
+        <div id="app">
+        </div>
+        <div id="toast" class="toast">
+        </div>
+        <script>
+          const games=[['blackjack','Blackjack','Real cards, one-by-one dealing, multi-hand play, split and double.','g1','21'],['fishing','Fishing','Detailed fishing wheel with blue, orange and red catches.','g2','FISH'],['dice','Dice','Slide 0–100 and tune risk for a larger multiplier.','g3','DICE'],['towers','Towers','10-layer climb with Easy, Medium and Hard lanes.','g4','TOW'],['mines','Mines','Reveal safe tiles and avoid hidden mines.','g5','MINES'],['limbo','Limbo','Set a target multiplier and beat the roll.','g6','LIMBO'],['crash','Crash','Ride the multiplier and cash out before the crash.','g7','CRASH'],['roulette','Roulette','Virtual red, black and green roulette.','g8','R'],['baccarat','Baccarat','Player, Banker or Tie with real card faces.','g9','BAC'],['plinko','Plinko','A real peg field with animated ball paths.','g10','P'],['keno','Keno','Pick up to 10 numbers and draw 10.','g11','K']];
+          const ranks=[['Unranked',0,''],['Bronze',1000,'bronze'],['Silver',10000,'silver'],['Gold',100000,'gold'],['Diamond',1000000,'diamond'],['Demon',10000000,'demon']];
+          let S={
+          user:JSON.parse(localStorage.flipzaUser||'null'),balance:+(localStorage.flipzaBalance??100),wagered:+(localStorage.flipzaWagered??0),bets:+(localStorage.flipzaBets??0),wins:+(localStorage.flipzaWins??0),vault:+(localStorage.flipzaVault??0),history:JSON.parse(localStorage.flipzaHistory||'[]'),route:'home',g:{
+          }
+          }
+          ;
+          function save(){
+          ['balance','wagered','bets','wins','vault'].forEach(k=>localStorage.setItem('flipza'+k[0].toUpperCase()+k.slice(1),S[k]));
+          localStorage.flipzaHistory=JSON.stringify(S.history);
+          if(S.user)localStorage.flipzaUser=JSON.stringify(S.user)
+          }
+          function $m(n){
+          return '$'+(+n).toFixed(2)
+          }
+          function toast(x){
+          let t=document.getElementById('toast');
+          t.textContent=x;
+          t.classList.add('show');
+          clearTimeout(toast.x);
+          toast.x=setTimeout(()=>t.classList.remove('show'),2100)
+          }
+          function go(r){
+          S.route=r;
+          render()
+          }
+          function rk(){
+          let x=ranks[0];
+          for(const r of ranks)if(S.wagered>=r[1])x=r;
+          return x
+          }
+          function esc(s){
+          return String(s).replace(/[&<>"']/g,m=>({
+          '&':'&amp;
+          ','<':'&lt;
+          ','>':'&gt;
+          ','"':'&quot;
+          ',"'":'&#039;
+          '
+          }
+          [m]))
+          }
+          function placeBet(n,game,out){
+          n=+n;
+          if(!n||n<=0||n>S.balance){
+          toast(n>S.balance?'Not enough demo balance':'Enter a valid bet');
+          return false
+          }
+          S.balance-=n;
+          S.wagered+=n;
+          S.bets++;
+          S.history.unshift({
+          game,amount:n,outcome:out,net:-n,time:new Date().toLocaleTimeString()
+          }
+          );
+          S.history=S.history.slice(0,60);
+          save();
+          return true
+          }
+          function pay(n,game,out){
+          S.balance+=n;
+          S.wins++;
+          S.history.unshift({
+          game,amount:0,outcome:out,net:n,time:new Date().toLocaleTimeString()
+          }
+          );
+          S.history=S.history.slice(0,60);
+          save()
+          }
+          function top(){
+          return `<header class="top">
+          <div class="logo" onclick="go('home')">Flip<i>za</i>
+        </div>
+        <nav>
+          <button onclick="go('home')">Games</button>
+          <button onclick="go('profile')">Profile</button>
+        </nav>
+        <div class="bal">
+          <span class="chip">
+          </span>
+          <b>${
+            $m(S.balance)
+            }
+          </b>
+        </div>
+        <button class="prof" onclick="go('profile')">${
+          S.user?esc(S.user.name):'Profile'
+          }
+        </button>
+      </header>`
+      }
+      function wrap(x){
+      return top()+`<main>${
+      x
+      }
+    </main>`
+    }
+    function head(a,b){
+    return `<div class="head">
+    <div>
+      <h1>${
+        a
+        }
+      </h1>
+      <p>${
+        b
+        }
+      </p>
+    </div>
+    <div class="demo">DEMO ONLY · VIRTUAL CREDITS · STARTS AT $100</div>
+  </div>`
+  }
+  function controls(extra=''){
+  return `<div class="bar">
+  <div class="controls">
+    <input id="bet" type="number" min=".1" step=".1" value="1" placeholder="Bet amount">${
+      extra
+      }
+    </div>
+    <button class="btn secondary" onclick="go('home')">Back to Games</button>
+  </div>`
+  }
+  function home(){
+  return wrap(head('Flipza','A polished casino-style demo. No real-money deposits, withdrawals or crypto transactions.')+`<div class="grid">${
+  games.map(g=>`<article class="game" onclick="go('${
+  g[0]
+  }
+  ')">
+  <div class="art ${
+    g[3]
+    }
+    ">${
+    g[4]
+    }
+  </div>
+  <h3>${
+    g[1]
+    }
+  </h3>
+  <p>${
+    g[2]
+    }
+  </p>
+</article>`).join('')
+}
+</div>`)
+}
+const suits=['♠','♥','♦','♣'],cardRanks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function deck(){
+let d=[];
+for(let s of suits)for(let r of cardRanks)d.push({
+s,r
+}
+);
+return d.sort(()=>Math.random()-.5)
+}
+function cv(c,i=0){
+return `<div class="card ${
+c.s==='♥'||c.s==='♦'?'red':''
+}
+" style="animation-delay:${
+i*130
+}
+ms">
+<span class="r">${
+  c.r
+  }
+</span>
+<span class="s">${
+  c.s
+  }
+</span>
+<span class="big">${
+  c.s
+  }
+</span>
+</div>`
+}
+function val(c){
+return c.r==='A'?11:['K','Q','J'].includes(c.r)?10:+c.r
+}
+function hv(h){
+let n=h.reduce((a,c)=>a+val(c),0),a=h.filter(c=>c.r==='A').length;
+while(n>21&&a--)n-=10;
+return n
+}
+function blackjack(){
+let s=S.g.bj||{
+hands:[],dealer:[],active:0,count:1,done:false
+}
+;
+S.g.bj=s;
+return wrap(head('Blackjack','One-by-one dealing with real card faces. Choose 1, 2 or 3 hands. Double and split are included.')+`<div class="shell">${
+controls(`<select id="hc">
+<option value="1">1 hand</option>
+<option value="2">2 hands</option>
+<option value="3">3 hands</option>
+</select>`)
+}
+<div class="felt">
+  <div class="zone">
+    <div class="label">DEALER</div>
+    <div class="cards">${
+      s.dealer.map((c,i)=>i===1&&!s.done?'<div class="card back">
+    </div>':cv(c,i)).join('')
+    }
+  </div>
+</div>
+<div class="players">${
+  Array.from({
+  length:s.count||1
+  }
+  ,(_,i)=>`<div class="hand ${
+  i===s.active?'active':''
+  }
+  ">
+  <div class="label">HAND ${
+    i+1
+    }
+    · ${
+    s.hands[i]?hv(s.hands[i]):'—'
+    }
+  </div>
+  <div class="cards">${
+    (s.hands[i]||[]).map(cv).join('')
+    }
+  </div>
+</div>`).join('')
+}
+</div>
+<div id="bjres" class="result">
+</div>
+<div style="display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:20px">
+  <button class="btn primary" onclick="bjDeal()">Deal</button>
+  <button class="btn secondary" onclick="bjHit()">Hit</button>
+  <button class="btn secondary" onclick="bjStand()">Stand</button>
+  <button class="btn secondary" onclick="bjDouble()">Double</button>
+  <button class="btn secondary" onclick="bjSplit()">Split</button>
+</div>
+</div>
+</div>`)
+}
+function bjDeal(){
+let n=+document.getElementById('bet').value||1,c=+document.getElementById('hc').value;
+if(!placeBet(n*c,'Blackjack','deal'))return;
+let d=deck(),s={
+deck:d,hands:Array.from({
+length:c
+}
+,()=>[]),dealer:[],active:0,count:c,done:false,base:n
+}
+;
+for(let k=0;
+k<2;
+k++){
+for(let i=0;
+i<c;
+i++)s.hands[i].push(d.pop());
+s.dealer.push(d.pop())
+}
+S.g.bj=s;
+save();
+render()
 }
-html,body{min-height:100%;background:var(--bg)}
-body{
-color:#fff;font-family:Inter,Arial,Helvetica,sans-serif;
-background:
-radial-gradient(circle at 50% -15%,rgba(118,87,255,.22),transparent 38%),
-linear-gradient(#07080d,#08090e 70%,#05060a)
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed}
-a{text-decoration:none;color:inherit}
-
-.nav{
-height:72px;position:sticky;top:0;z-index:100;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 4%;
-background:rgba(7,8,13,.93);
-border-bottom:1px solid var(--border);
-backdrop-filter:blur(18px)
-}
-.logo{font-size:30px;font-weight:1000;letter-spacing:-2px}
-.logo span{color:var(--purple2)}
-.navright{display:flex;align-items:center;gap:10px}
-.demo{
-padding:7px 10px;border:1px solid #393165;border-radius:7px;
-background:#1b1632;color:#bcb2ff;font-size:10px;font-weight:900
-}
-.balance{
-padding:10px 15px;border-radius:9px;border:1px solid var(--border);
-background:var(--panel2);font-size:13px;font-weight:900
-}
-.balance span{color:var(--green)}
-
-.page{display:none}
-.page.active{display:block}
-.container{width:min(1180px,92%);margin:auto}
-
-.hero{text-align:center;padding:70px 15px 42px}
-.hero h1{font-size:clamp(48px,8vw,84px);font-weight:1000;letter-spacing:-6px}
-.hero h1 span{color:var(--purple2)}
-.hero p{margin-top:12px;color:var(--muted)}
-.notice{
-display:inline-block;margin-top:19px;padding:9px 14px;border-radius:8px;
-border:1px solid var(--border);background:var(--panel);
-font-size:10px;font-weight:900;color:#999faf
-}
-
-.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.game-card{
-height:235px;position:relative;overflow:hidden;padding:25px;
-border:1px solid var(--border);border-radius:17px;
-background:
-radial-gradient(circle at 90% 100%,rgba(118,87,255,.16),transparent 42%),
-var(--panel);transition:.2s
-}
-.game-card:hover{
-transform:translateY(-5px);border-color:var(--purple);
-box-shadow:0 25px 60px #0009
-}
-.game-card h2{position:relative;z-index:2;font-size:23px}
-.game-card p{
-position:relative;z-index:2;max-width:280px;margin-top:9px;
-line-height:1.5;color:var(--muted);font-size:13px
-}
-.game-icon{
-position:absolute;right:20px;bottom:15px;
-width:125px;height:125px;display:flex;align-items:center;justify-content:center;
-filter:drop-shadow(0 20px 25px #0008)
-}
-
-.dice-icon{
-border-radius:26px;background:linear-gradient(145deg,#9d8cff,#4f35d1);
-transform:rotate(-13deg);
-background-image:
-radial-gradient(circle at 25% 25%,white 0 7px,transparent 8px),
-radial-gradient(circle at 75% 25%,white 0 7px,transparent 8px),
-radial-gradient(circle at 50% 50%,white 0 7px,transparent 8px),
-radial-gradient(circle at 25% 75%,white 0 7px,transparent 8px),
-radial-gradient(circle at 75% 75%,white 0 7px,transparent 8px),
-linear-gradient(145deg,#9d8cff,#4f35d1)
-}
-
-.tower-icon{
-display:flex;align-items:flex-end;gap:5px
-}
-.tower-icon i{
-display:block;width:25px;border-radius:5px 5px 2px 2px;
-background:linear-gradient(#a08fff,#543bd1);border:1px solid #b6aaff
-}
-.tower-icon i:nth-child(1){height:45px}
-.tower-icon i:nth-child(2){height:70px}
-.tower-icon i:nth-child(3){height:95px}
-.tower-icon i:nth-child(4){height:120px}
-
-.mines-icon{display:grid;grid-template-columns:repeat(3,34px);gap:7px}
-.mines-icon i{
-width:34px;height:34px;border-radius:7px;background:#202531;border:1px solid #3b4252
-}
-.mines-icon i:nth-child(3),.mines-icon i:nth-child(7){background:#70253b;border-color:#ff5069}
-
-.cards-icon{position:relative}
-.fakecard{
-position:absolute;width:72px;height:105px;border-radius:8px;background:#fafafa;
-box-shadow:0 15px 25px #0009;border:1px solid #ddd;color:#16171c;
-padding:8px;font-size:25px;font-weight:1000
-}
-.fakecard:first-child{transform:rotate(-15deg);left:18px;top:9px;color:#d62d4c}
-.fakecard:last-child{transform:rotate(14deg);left:50px;top:12px}
-
-.wheel-icon{
-border-radius:50%;border:8px solid #4a4e5c;
-background:conic-gradient(#ff4f68 0 10deg,#f4f4f4 10deg 20deg,#111 20deg 30deg,#fff 30deg 40deg,#ff4f68 40deg 50deg,#111 50deg 60deg,#fff 60deg 70deg,#ff4f68 70deg 80deg,#111 80deg 90deg,#fff 90deg 100deg,#7657ff 100deg 110deg,#fff 110deg 120deg,#111 120deg 130deg,#ff4f68 130deg 140deg,#fff 140deg 150deg,#111 150deg 160deg,#ff4f68 160deg 170deg,#fff 170deg 180deg,#111 180deg 190deg,#fff 190deg 200deg,#ff4f68 200deg 210deg,#111 210deg 220deg,#fff 220deg 230deg,#ff4f68 230deg 240deg,#111 240deg 250deg,#fff 250deg 260deg,#ff4f68 260deg 270deg,#111 270deg 280deg,#fff 280deg 290deg,#ff4f68 290deg 300deg,#111 300deg 310deg,#fff 310deg 320deg,#ff4f68 320deg 330deg,#111 330deg 340deg,#fff 340deg 350deg,#ff4f68 350deg 360deg);
-box-shadow:inset 0 0 0 8px #222,0 20px 40px #0008
-}
-
-.crash-icon{
-width:145px;height:105px;position:relative;
-border-left:3px solid #454b5b;border-bottom:3px solid #454b5b
-}
-.crash-icon:after{
-content:"";position:absolute;left:7px;bottom:7px;width:125px;height:85px;
-border-top:5px solid var(--green);
-transform:skewY(-35deg);border-radius:50%
-}
-.crash-icon b{position:absolute;right:3px;top:15px;font-size:25px;color:var(--green)}
-
-.limbo-icon{font-size:62px;font-weight:1000;color:var(--purple2)}
-.limbo-icon:after{content:"x"}
-
-.fishing-icon{
-width:135px;height:100px;border-radius:50%;
-background:radial-gradient(circle at 50% 50%,#79d8ff 0 5%,#2471b8 6% 10%,transparent 11%),
-linear-gradient(#a9ecff,#1b5c91);
-border:5px solid #9dc6dc
-}
-.fishing-icon:before{
-content:"";width:75px;height:32px;position:absolute;
-border:5px solid #ff5b69;border-radius:50%;
-transform:rotate(-10deg)
-}
-
-.baccarat-icon{font-size:42px;font-weight:1000;letter-spacing:-4px}
-.baccarat-icon span{color:#d73e59}
-
-.plinko-icon{position:relative;width:135px;height:135px}
-.plinko-icon i{
-position:absolute;width:10px;height:10px;border-radius:50%;background:#aaa;
-}
-.plinko-icon i:nth-child(1){left:20px;top:20px}.plinko-icon i:nth-child(2){left:60px;top:20px}.plinko-icon i:nth-child(3){left:100px;top:20px}
-.plinko-icon i:nth-child(4){left:40px;top:50px}.plinko-icon i:nth-child(5){left:80px;top:50px}
-.plinko-icon i:nth-child(6){left:20px;top:80px}.plinko-icon i:nth-child(7){left:60px;top:80px}.plinko-icon i:nth-child(8){left:100px;top:80px}
-.plinko-icon i:nth-child(9){left:40px;top:110px}.plinko-icon i:nth-child(10){left:80px;top:110px}
-.plinko-ball{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--purple2);left:59px;top:4px}
-
-.keno-icon{display:grid;grid-template-columns:repeat(4,28px);gap:7px}
-.keno-icon i{
-width:28px;height:28px;border-radius:50%;border:2px solid #4b5262;
-display:flex;align-items:center;justify-content:center;font-size:9px;font-style:normal
-}
-.keno-icon i:nth-child(3),.keno-icon i:nth-child(8){background:var(--purple);border-color:var(--purple2)}
-
-.pagehead{text-align:center;padding:45px 10px 25px}
-.pagehead h1{font-size:clamp(38px,6vw,58px);font-weight:1000;letter-spacing:-3px}
-.pagehead p{color:var(--muted);margin-top:8px}
-.back{
-display:block;margin:0 auto 18px;padding:9px 14px;border:1px solid var(--border);
-background:#151922;border-radius:8px;color:#c4c8d3;font-size:11px;font-weight:900
-}
-.panel{
-padding:24px;border:1px solid var(--border);border-radius:19px;
-background:rgba(16,19,27,.97);box-shadow:0 25px 80px #0006
-}
-.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.control{
-padding:14px;border:1px solid var(--border);border-radius:10px;background:#0b0d13
-}
-.control label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-input[type=number],input[type=text],select{
-width:100%;padding:11px;border-radius:7px;border:1px solid #353a49;
-background:#11141c;color:#fff;outline:0
-}
-.primary{
-width:100%;padding:13px;margin-top:14px;border:0;border-radius:8px;
-background:var(--purple);color:#fff;font-weight:1000
-}
-.primary:hover{background:var(--purple2)}
-.secondary{
-padding:11px 17px;border:1px solid var(--border);border-radius:8px;
-background:#171b24;color:#fff;font-weight:900
-}
-.result{text-align:center;min-height:26px;margin-top:15px;color:var(--muted);font-weight:900}
-.win{color:var(--green)!important}.loss{color:var(--red)!important}
-.multiplier{text-align:center;font-size:45px;font-weight:1000;margin:18px 0}
-
-/* DICE */
-.dice-track{
-height:75px;border-radius:12px;display:flex;position:relative;overflow:hidden;
-border:2px solid #383e4c
-}
-.dice-red{background:linear-gradient(90deg,#4a1523,#922b42)}
-.dice-green{background:linear-gradient(90deg,#10563c,#1c9c69)}
-.dice-marker{
-position:absolute;top:-10px;width:4px;height:95px;background:#fff;
-box-shadow:0 0 18px #fff
-}
-.slider{margin:28px 0}
-.slider input{width:100%;accent-color:var(--purple)}
-.slider-value{text-align:center;font-size:28px;font-weight:1000;margin-top:7px}
-
-/* TOWERS */
-.tower{width:min(620px,100%);margin:20px auto;display:flex;flex-direction:column-reverse;gap:7px}
-.towerrow{display:grid;gap:7px}
-.towertile{
-height:47px;border:1px solid #343a49;border-radius:7px;
-background:linear-gradient(#202530,#151820);color:#fff
-}
-.towertile:hover{border-color:var(--purple)}
-.towertile.safe{background:#126445;border-color:var(--green)}
-.towertile.mine{background:#702438;border-color:var(--red)}
-
-/* MINES */
-.minegrid{
-width:min(600px,100%);margin:20px auto;display:grid;
-grid-template-columns:repeat(5,1fr);gap:8px
-}
-.minetile{
-aspect-ratio:1;border:1px solid #343a49;border-radius:9px;
-background:linear-gradient(#202530,#151820);color:#fff
-}
-.minetile:hover{border-color:var(--purple)}
-.minetile.safe{background:#126445;border-color:var(--green)}
-.minetile.mine{background:#702438;border-color:var(--red)}
-.minesymbol{font-size:25px;font-weight:1000}
-
-/* BLACKJACK */
-.blackjack{
-min-height:570px;padding:25px 15px;border:2px solid #29634e;border-radius:27px;
-background:
-radial-gradient(circle at 50% 30%,#196047,#0a3327 72%)
-}
-.tablelabel{text-align:center;font-size:10px;letter-spacing:3px;font-weight:1000;color:#ffffff88;margin:10px 0}
-.dealer{min-height:140px}
-.cards{
-min-height:112px;display:flex;justify-content:center;padding-left:16px
-}
-.card{
-position:relative;width:74px;height:108px;margin-left:-15px;
-border-radius:9px;background:linear-gradient(135deg,#fff,#ececec);
-border:1px solid #ccc;box-shadow:0 10px 22px #0009;
-color:#17181d;animation:dealcard .45s cubic-bezier(.2,.8,.2,1) both;
-transform-origin:bottom center
-}
-.card:first-child{margin-left:0}
-.card.red{color:#d62b4b}
-.cardcorner{position:absolute;left:7px;top:5px;font-size:15px;line-height:16px;font-weight:1000}
-.cardcenter{
-position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-font-size:36px;font-weight:500
-}
-.cardback{
-border:4px solid #fff;
-background:
-repeating-linear-gradient(45deg,#4c38b7 0 5px,#7861ed 5px 10px)
-}
-.handrow{display:flex;justify-content:center;gap:12px;margin:12px 0}
-.handbox{flex:1;max-width:370px;padding:7px;border-radius:11px}
-.handbox.active{outline:2px solid #ffffff55}
-.handtitle{text-align:center;color:#ffffffaa;font-size:10px;font-weight:1000;margin-bottom:6px}
-.bjbuttons{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
-.bjbuttons button{
-padding:11px 17px;border:1px solid var(--border);border-radius:8px;
-background:#171b24;color:#fff;font-weight:1000
-}
-.bjbuttons .action{background:var(--purple);border-color:var(--purple)}
-.bjbuttons button:disabled{opacity:.4}
-
-/* FISHING */
-.fishing{
-position:relative;min-height:550px;overflow:hidden;border-radius:25px;
-border:2px solid #31566c;
-background:
-radial-gradient(circle at 25% 25%,rgba(255,255,255,.2),transparent 10%),
-linear-gradient(#d9f6ff 0 30%,#4ea8d7 30%,#0b476d 72%,#062b42)
-}
-.ice{
-position:absolute;inset:0;
-background:
-radial-gradient(ellipse at 15% 15%,#fff 0 7%,transparent 8%),
-radial-gradient(ellipse at 75% 10%,#fff 0 9%,transparent 10%),
-radial-gradient(ellipse at 50% 75%,rgba(0,0,0,.18) 0 8%,transparent 9%);
-opacity:.55
-}
-.fishingwheel{
-position:absolute;width:min(460px,80vw);height:min(460px,80vw);
-left:50%;top:50%;transform:translate(-50%,-50%);
-border-radius:50%;border:13px solid #303743;
-background:repeating-conic-gradient(#8ab9cb 0deg 10deg,#eaf4f7 10deg 20deg);
-box-shadow:inset 0 0 0 8px #8797a2,0 20px 50px #0008
-}
-.fishingwheel:before{
-content:"FISHING";position:absolute;left:50%;top:50%;
-transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;
-display:flex;align-items:center;justify-content:center;text-align:center;
-font-size:16px;font-weight:1000;color:#376176;
-background:#dceef4;border:5px solid #839ca8
-}
-.fishingpointer{
-position:absolute;left:50%;top:calc(50% - min(250px,42vw));
-transform:translateX(-50%);
-width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;
-border-top:35px solid var(--red);z-index:3
-}
-.fishing-title{
-position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);
-font-size:22px;font-weight:1000;text-shadow:0 2px 5px #0008;z-index:4
-}
-.fishing-bets{
-position:absolute;bottom:25px;left:50%;transform:translateX(-50%);
-display:flex;gap:8px;z-index:5
-}
-.fishbet{
-padding:14px 24px;border-radius:7px;border:2px solid #ffffff66;
-background:#176ca0;color:#fff;font-weight:1000
-}
-.fishbet.orange{background:#d57d0a}.fishbet.red{background:#b82e3c}
-
-/* LIMBO */
-.limbo-display{
-height:300px;border-radius:18px;border:1px solid var(--border);
-background:
-linear-gradient(180deg,rgba(118,87,255,.12),transparent),
-#0a0c12;display:flex;align-items:center;justify-content:center;
-flex-direction:column
-}
-.limbo-number{font-size:80px;font-weight:1000;letter-spacing:-5px}
-.limbo-number span{color:var(--purple2)}
-.limbo-bar{width:min(600px,90%);height:7px;background:#252a35;border-radius:20px;margin-top:25px;overflow:hidden}
-.limbo-bar i{display:block;height:100%;width:0;background:var(--purple);transition:.2s}
-
-/* CRASH */
-.crashbox{
-height:430px;position:relative;overflow:hidden;border-radius:18px;
-border:1px solid var(--border);
-background:
-linear-gradient(180deg,rgba(33,216,149,.04),transparent),
-repeating-linear-gradient(0deg,transparent 0 59px,#171b24 60px),
-repeating-linear-gradient(90deg,transparent 0 79px,#171b24 80px)
-}
-.crashgraph{
-position:absolute;left:7%;right:5%;bottom:10%;height:75%;
-border-left:2px solid #353b48;border-bottom:2px solid #353b48
-}
-.crashline{
-position:absolute;left:0;bottom:0;width:100%;height:100%
-}
-.crashline svg{width:100%;height:100%;overflow:visible}
-.crashmult{
-position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);
-font-size:65px;font-weight:1000
-}
-
-/* ROULETTE */
-.roulette{
-display:flex;flex-direction:column;align-items:center
-}
-.roulettewheel{
-width:min(370px,80vw);height:min(370px,80vw);border-radius:50%;
-border:12px solid #252a34;position:relative;
-background:repeating-conic-gradient(#b92843 0deg 9.73deg,#f4f4f4 9.73deg 19.46deg,#14161b 19.46deg 29.19deg);
-box-shadow:inset 0 0 0 10px #5c606b,0 20px 50px #0009;
-transition:transform 3s cubic-bezier(.12,.78,.2,1)
-}
-.roulettewheel:before{
-content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-width:100px;height:100px;border-radius:50%;background:#17191e;
-border:8px solid #d0a84a;box-shadow:0 0 20px #000
-}
-.roulettepointer{
-width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;
-border-top:30px solid #fff;position:absolute;top:-8px;z-index:4
-}
-
-/* BACCARAT */
-.baccarat-table{
-min-height:420px;border-radius:20px;border:2px solid #2b644f;
-background:radial-gradient(circle,#185c44,#092e23);
-padding:30px
-}
-.bacareas{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.bacarea{text-align:center}
-.bacarea h3{margin-bottom:15px;color:#ffffff99;font-size:11px;letter-spacing:2px}
-.bacscore{font-size:35px;font-weight:1000;margin-top:10px}
-
-/* PLINKO */
-.plinko{
-height:560px;position:relative;overflow:hidden;border-radius:18px;
-border:1px solid var(--border);background:#0d1017
-}
-.peg{
-position:absolute;width:9px;height:9px;border-radius:50%;background:#737b8e;
-transform:translate(-50%,-50%)
-}
-.plinkoball{
-position:absolute;width:17px;height:17px;border-radius:50%;
-background:var(--purple2);box-shadow:0 0 15px #7657ff;
-left:50%;top:5px;transform:translateX(-50%);z-index:2
-}
-.slots{position:absolute;bottom:0;left:3%;right:3%;height:50px;display:flex}
-.slot{
-flex:1;margin:2px;background:#222735;border-radius:5px 5px 0 0;
-display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:1000
-}
-
-/* KENO */
-.kenoboard{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:22px auto;width:min(850px,100%)}
-.kenonumber{
-aspect-ratio:1;border-radius:50%;border:1px solid #3b4150;
-background:#171b24;color:#fff;font-weight:900
-}
-.kenonumber.selected{background:var(--purple);border-color:#a18fff}
-.kenonumber.hit{background:var(--green);border-color:#fff}
-.kenodraw{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;min-height:50px}
-.kenoball{
-width:40px;height:40px;border-radius:50%;background:#fff;color:#111;
-display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:1000
-}
-
-/* FOOTER */
-footer{text-align:center;padding:55px 20px;color:#626977;font-size:11px}
-
-@keyframes dealcard{
-0%{opacity:0;transform:translateY(-120px) rotate(-15deg) scale(.7)}
-60%{opacity:1}
-100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
-}
-@keyframes fishspin{
-from{transform:translate(-50%,-50%) rotate(0)}
-to{transform:translate(-50%,-50%) rotate(1440deg)}
-}
-
-@media(max-width:900px){
-.game-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:650px){
-.game-grid{grid-template-columns:1fr}
-.controls{grid-template-columns:1fr}
-.nav{padding:0 3%}
-.demo{display:none}
-.panel{padding:16px}
-.blackjack{padding:15px 5px}
-.card{width:62px;height:92px}
-.cardcenter{font-size:28px}
-.handrow{gap:3px}
-.bacareas{grid-template-columns:1fr}
-.kenoboard{gap:4px}
-.kenonumber{font-size:10px}
-}
-</style>
-</head>
-
-<body>
-
-<nav class="nav">
-<a href="#" class="logo" onclick="showPage('home');return false">Flip<span>za</span></a>
-<div class="navright">
-<div class="demo">DEMO ONLY</div>
-<div class="balance">Credits: <span id="balance">10,000</span></div>
-</div>
-</nav>
-
-<!-- HOME -->
-<section id="home" class="page active">
-<div class="hero">
-<h1>Welcome to <span>Flipza</span></h1>
-<p>A full casino-style virtual credit demo.</p>
-<div class="notice">VIRTUAL CREDITS ONLY — NO REAL MONEY OR CRYPTO</div>
-</div>
-
-<main class="container">
-<div class="game-grid">
-
-<a class="game-card" href="#" onclick="showPage('blackjack');return false">
-<div class="game-icon cards-icon">
-<div class="fakecard">A<br>♥</div>
-<div class="fakecard">K<br>♠</div>
-</div>
-<h2>Blackjack</h2>
-<p>Realistic card dealing animation with 1–3 hands, Double and Split.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('dice');return false">
-<div class="game-icon dice-icon"></div>
-<h2>Dice</h2>
-<p>Slide your winning chance from 1% to 99% and watch the multiplier change.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('towers');return false">
-<div class="game-icon tower-icon"><i></i><i></i><i></i><i></i></div>
-<h2>Towers</h2>
-<p>Climb ten levels through Easy, Medium, and Hard towers.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('mines');return false">
-<div class="game-icon mines-icon">
-<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-</div>
-<h2>Mines</h2>
-<p>Reveal safe tiles, increase your multiplier, and cash out.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('fishing');return false">
-<div class="game-icon fishing-icon"></div>
-<h2>Fishing</h2>
-<p>Pick a fishing target and spin the large animated fishing wheel.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('limbo');return false">
-<div class="game-icon limbo-icon">1</div>
-<h2>Limbo</h2>
-<p>Set a target multiplier and see whether the virtual result reaches it.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('crash');return false">
-<div class="game-icon crash-icon"><b>2.00x</b></div>
-<h2>Crash</h2>
-<p>Watch the multiplier climb and cash out before the virtual crash.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('roulette');return false">
-<div class="game-icon wheel-icon"></div>
-<h2>Roulette</h2>
-<p>Spin a polished roulette wheel and select a virtual bet type.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('baccarat');return false">
-<div class="game-icon baccarat-icon">B<span>!</span></div>
-<h2>Baccarat</h2>
-<p>Bet virtually on Player, Banker, or Tie and deal the cards.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('plinko');return false">
-<div class="game-icon plinko-icon">
-<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-<div class="plinko-ball"></div>
-</div>
-<h2>Plinko</h2>
-<p>Drop a virtual ball through a field of pegs toward multiplier slots.</p>
-</a>
-
-<a class="game-card" href="#" onclick="showPage('keno');return false">
-<div class="game-icon keno-icon">
-<i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i>
-</div>
-<h2>Keno</h2>
-<p>Pick numbers and watch the virtual draw reveal its results.</p>
-</a>
-
-</div>
-</main>
-</section>
-
-
-<!-- DICE -->
-<section id="dice" class="page">
-<div class="pagehead"><h1>Dice</h1><p>Choose your winning probability.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="multiplier" id="diceMultiplier">2.00x</div>
-
-<div class="dice-track">
-<div id="diceRed" class="dice-red" style="width:50%"></div>
-<div id="diceGreen" class="dice-green" style="width:50%"></div>
-<div id="diceMarker" class="dice-marker" style="left:50%"></div>
-</div>
-
-<div class="slider">
-<input id="diceChance" type="range" min="1" max="99" value="50">
-<div class="slider-value"><span id="diceChanceValue">50</span>%</div>
-</div>
-
-<div class="controls">
-<div class="control">
-<label>Demo credits</label>
-<input id="diceBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Potential payout</label>
-<input id="dicePotential" type="number" disabled value="200">
-</div>
-</div>
-
-<button class="primary" onclick="rollDice()">ROLL DICE</button>
-<div id="diceResult" class="result">Adjust the slider and roll.</div>
-</div>
-</main>
-</section>
-
-
-<!-- TOWERS -->
-<section id="towers" class="page">
-<div class="pagehead"><h1>Towers</h1><p>Ten layers. Pick the safe tile.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="controls">
-<div class="control">
-<label>Difficulty</label>
-<select id="towerDifficulty">
-<option value="easy">Easy — 4 tiles</option>
-<option value="medium">Medium — 3 tiles</option>
-<option value="hard">Hard — 2 tiles</option>
-</select>
-</div>
-<div class="control">
-<label>Demo credits</label>
-<input id="towerBet" type="number" min="1" value="100">
-</div>
-</div>
-
-<div class="multiplier" id="towerMultiplier">1.00x</div>
-<div id="towerBoard" class="tower"></div>
-
-<button id="towerStart" class="primary" onclick="startTower()">START TOWER</button>
-<button id="towerCashout" class="primary" style="display:none" onclick="towerCashOut()">CASH OUT</button>
-<div id="towerResult" class="result">Choose a difficulty and start.</div>
-</div>
-</main>
-</section>
-
-
-<!-- MINES -->
-<section id="mines" class="page">
-<div class="pagehead"><h1>Mines</h1><p>Reveal safe tiles and avoid the hidden mines.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="controls">
-<div class="control">
-<label>Demo credits</label>
-<input id="mineBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Number of mines</label>
-<input id="mineCount" type="number" min="1" max="24" value="5">
-</div>
-</div>
-
-<div class="multiplier" id="mineMultiplier">1.00x</div>
-<div id="mineBoard" class="minegrid"></div>
-
-<button id="mineStart" class="primary" onclick="startMines()">START MINES</button>
-<button id="mineCashout" class="primary" style="display:none" onclick="mineCashOut()">CASH OUT</button>
-<div id="mineResult" class="result">Start a round to begin.</div>
-</div>
-</main>
-</section>
-
-
-<!-- BLACKJACK -->
-<section id="blackjack" class="page">
-<div class="pagehead"><h1>Blackjack</h1><p>Real card-style dealing with 1–3 hands.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="controls">
-<div class="control">
-<label>Demo bet per hand</label>
-<input id="blackjackBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Number of hands</label>
-<select id="blackjackHands">
-<option value="1">1 Hand</option>
-<option value="2">2 Hands</option>
-<option value="3">3 Hands</option>
-</select>
-</div>
-</div>
-
-<div class="bet-info" style="display:flex;justify-content:center;gap:25px;margin:14px;color:#9298a8;font-size:12px">
-<span>Bet: <b id="bjBetDisplay">100</b></span>
-<span>Hands: <b id="bjHandsDisplay">1</b></span>
-</div>
-
-<div class="blackjack">
-
-<div class="tablelabel">DEALER</div>
-<div class="dealer"><div id="dealerCards" class="cards"></div></div>
-
-<div id="playerHands" class="handrow"></div>
-<div class="tablelabel">PLAYER</div>
-
-<div id="blackjackResult" class="result">Choose your hands and deal.</div>
-</div>
-
-<div class="bjbuttons">
-<button id="dealButton" class="action" onclick="dealBlackjack()">DEAL</button>
-<button id="hitButton" onclick="bjHit()" disabled>HIT</button>
-<button id="standButton" onclick="bjStand()" disabled>STAND</button>
-<button id="doubleButton" onclick="bjDouble()" disabled>DOUBLE</button>
-<button id="splitButton" onclick="bjSplit()" disabled>SPLIT</button>
-</div>
-
-</div>
-</main>
-</section>
-
-
-<!-- FISHING -->
-<section id="fishing" class="page">
-<div class="pagehead"><h1>Fishing</h1><p>Choose a target and spin the virtual wheel.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="controls">
-<div class="control">
-<label>Demo credits</label>
-<input id="fishBetAmount" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Fishing target</label>
-<select id="fishTarget">
-<option value="1.5">Lil' Blues — 1.50x</option>
-<option value="2.5">Big Oranges — 2.50x</option>
-<option value="5">Huge Reds — 5.00x</option>
-</select>
-</div>
-</div>
-
-<div class="fishing" style="margin-top:18px">
-<div class="ice"></div>
-<div id="fishingWheel" class="fishingwheel"></div>
-<div class="fishingpointer"></div>
-<div class="fishing-title">PLACE YOUR BETS</div>
-
-<div class="fishing-bets">
-<button class="fishbet" onclick="fishSpin(1.5)">LIL' BLUES</button>
-<button class="fishbet orange" onclick="fishSpin(2.5)">BIG ORANGES</button>
-<button class="fishbet red" onclick="fishSpin(5)">HUGE REDS</button>
-</div>
-</div>
-
-<div id="fishResult" class="result">Choose a fishing target.</div>
-</div>
-</main>
-</section>
-
-
-<!-- LIMBO -->
-<section id="limbo" class="page">
-<div class="pagehead"><h1>Limbo</h1><p>Set a target multiplier.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="limbo-display">
-<div id="limboNumber" class="limbo-number">1.00<span>x</span></div>
-<div class="limbo-bar"><i id="limboProgress"></i></div>
-</div>
-
-<div class="controls" style="margin-top:18px">
-<div class="control">
-<label>Demo credits</label>
-<input id="limboBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Target multiplier</label>
-<input id="limboTarget" type="number" min="1.01" step=".01" value="2">
-</div>
-</div>
-
-<button class="primary" onclick="playLimbo()">PLAY LIMBO</button>
-<div id="limboResult" class="result">Set your target and play.</div>
-</div>
-</main>
-</section>
-
-
-<!-- CRASH -->
-<section id="crash" class="page">
-<div class="pagehead"><h1>Crash</h1><p>Watch the virtual multiplier climb and cash out.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="crashbox">
-<div class="crashgraph">
-<div class="crashline">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none">
-<polyline id="crashPolyline" points="0,100 10,95 20,88 30,76 40,64 50,52 60,43 70,30 80,17 90,8 100,0" fill="none" stroke="#21d895" stroke-width="2"/>
-</svg>
-</div>
-</div>
-<div id="crashMult" class="crashmult">1.00x</div>
-</div>
-
-<div class="controls" style="margin-top:18px">
-<div class="control">
-<label>Demo credits</label>
-<input id="crashBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Auto cashout</label>
-<input id="crashAuto" type="number" min="1.01" step=".01" value="2">
-</div>
-</div>
-
-<button id="crashStart" class="primary" onclick="startCrash()">START ROUND</button>
-<button id="crashCash" class="primary" style="display:none" onclick="cashCrash()">CASH OUT</button>
-<div id="crashResult" class="result">Start the round.</div>
-</div>
-</main>
-</section>
-
-
-<!-- ROULETTE -->
-<section id="roulette" class="page">
-<div class="pagehead"><h1>Roulette</h1><p>Choose a virtual bet and spin the wheel.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel roulette">
-
-<div class="roulettepointer"></div>
-<div id="rouletteWheel" class="roulettewheel"></div>
-
-<div class="controls" style="width:min(650px,100%);margin-top:25px">
-<div class="control">
-<label>Demo credits</label>
-<input id="rouletteBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Bet</label>
-<select id="rouletteType">
-<option value="red">Red — 2x</option>
-<option value="black">Black — 2x</option>
-<option value="even">Even — 2x</option>
-<option value="odd">Odd — 2x</option>
-<option value="number">Specific Number — 36x</option>
-</select>
-</div>
-</div>
-
-<div id="rouletteNumberBox" class="control" style="width:min(650px,100%);margin-top:10px;display:none">
-<label>Number 0–36</label>
-<input id="rouletteNumber" type="number" min="0" max="36" value="17">
-</div>
-
-<button class="primary" style="width:min(650px,100%)" onclick="spinRoulette()">SPIN ROULETTE</button>
-<div id="rouletteResult" class="result">Choose your virtual bet.</div>
-</div>
-</main>
-</section>
-
-
-<!-- BACCARAT -->
-<section id="baccarat" class="page">
-<div class="pagehead"><h1>Baccarat</h1><p>Player, Banker, or Tie.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="controls">
-<div class="control">
-<label>Demo credits</label>
-<input id="bacBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Bet</label>
-<select id="bacType">
-<option value="player">Player — 2x</option>
-<option value="banker">Banker — 1.95x</option>
-<option value="tie">Tie — 9x</option>
-</select>
-</div>
-</div>
-
-<div class="baccarat-table" style="margin-top:18px">
-<div class="bacareas">
-<div class="bacarea">
-<h3>PLAYER</h3>
-<div id="bacPlayer" class="cards"></div>
-<div id="bacPlayerScore" class="bacscore">0</div>
-</div>
-<div class="bacarea">
-<h3>BANKER</h3>
-<div id="bacBanker" class="cards"></div>
-<div id="bacBankerScore" class="bacscore">0</div>
-</div>
-</div>
-</div>
-
-<button class="primary" onclick="dealBaccarat()">DEAL BACCARAT</button>
-<div id="bacResult" class="result">Choose a side.</div>
-</div>
-</main>
-</section>
-
-
-<!-- PLINKO -->
-<section id="plinko" class="page">
-<div class="pagehead"><h1>Plinko</h1><p>Drop a virtual ball through the pegs.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="controls">
-<div class="control">
-<label>Demo credits</label>
-<input id="plinkoBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Risk</label>
-<select id="plinkoRisk">
-<option value="low">Low</option>
-<option value="medium">Medium</option>
-<option value="high">High</option>
-</select>
-</div>
-</div>
-
-<div id="plinkoBoard" class="plinko"></div>
-<button class="primary" onclick="dropPlinko()">DROP BALL</button>
-<div id="plinkoResult" class="result">Drop the ball.</div>
-</div>
-</main>
-</section>
-
-
-<!-- KENO -->
-<section id="keno" class="page">
-<div class="pagehead"><h1>Keno</h1><p>Pick numbers and watch the virtual draw.</p></div>
-<main class="container">
-<button class="back" onclick="showPage('home')">Back to Games</button>
-<div class="panel">
-
-<div class="controls">
-<div class="control">
-<label>Demo credits</label>
-<input id="kenoBet" type="number" min="1" value="100">
-</div>
-<div class="control">
-<label>Pick up to 10 numbers</label>
-<input id="kenoPickInfo" value="0 / 10 selected" disabled>
-</div>
-</div>
-
-<div id="kenoBoard" class="kenoboard"></div>
-
-<div class="kenodraw" id="kenoDraw"></div>
-
-<button class="primary" onclick="playKeno()">DRAW 20 NUMBERS</button>
-<div id="kenoResult" class="result">Select numbers first.</div>
-</div>
-</main>
-</section>
-
-
-<footer>Flipza Demo — virtual credits only. No real-money wagering, crypto deposits, or withdrawals.</footer>
-
-
-<script>
-/* =========================
-   SHARED
-========================= */
-let balance=Number(localStorage.getItem("flipzaDemoBalance"))||10000;
-
-function saveBalance(){
-localStorage.setItem("flipzaDemoBalance",balance);
-updateBalance()
-}
-function updateBalance(){
-document.getElementById("balance").textContent=balance.toLocaleString()
-}
-updateBalance();
-
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="plinko")buildPlinko();
-if(id==="keno")buildKeno();
-}
-
-
-/* =========================
-   DICE
-========================= */
-const diceChance=document.getElementById("diceChance");
-const diceBet=document.getElementById("diceBet");
-
-function updateDice(){
-let chance=Number(diceChance.value);
-let mult=100/chance;
-
-document.getElementById("diceChanceValue").textContent=chance;
-document.getElementById("diceMultiplier").textContent=mult.toFixed(2)+"x";
-document.getElementById("diceGreen").style.width=chance+"%";
-document.getElementById("diceRed").style.width=(100-chance)+"%";
-document.getElementById("diceMarker").style.left=chance+"%";
-document.getElementById("dicePotential").value=Math.floor(Number(diceBet.value||0)*mult)
-}
-diceChance.addEventListener("input",updateDice);
-diceBet.addEventListener("input",updateDice);
-
-function rollDice(){
-let bet=Number(diceBet.value),chance=Number(diceChance.value);
-let result=document.getElementById("diceResult");
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-result.className="result loss";
-result.textContent="Enter a valid demo amount.";
-return
-}
-
-balance-=bet;
-let roll=Math.random()*100;
-let won=roll>=100-chance;
-
-if(won){
-let payout=Math.floor(bet*(100/chance));
-balance+=payout;
-result.className="result win";
-result.textContent="ROLL "+roll.toFixed(2)+" — WIN +"+payout.toLocaleString()+" CREDITS"
-}else{
-result.className="result loss";
-result.textContent="ROLL "+roll.toFixed(2)+" — LOSS -"+bet.toLocaleString()+" CREDITS"
-}
-saveBalance()
-}
-updateDice();
-
-
-/* =========================
-   TOWERS
-========================= */
-let towerActive=false,towerRows=[],towerLayer=0,towerBetAmount=0,towerMultiplier=1;
-
-function towerCount(){
-let d=document.getElementById("towerDifficulty").value;
-return d==="easy"?4:d==="medium"?3:2
-}
-function towerStep(){
-let c=towerCount();
-return 1+((c-1)/c)*.35
-}
-function startTower(){
-let bet=Number(document.getElementById("towerBet").value);
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-document.getElementById("towerResult").textContent="Enter a valid demo amount.";
-return
-}
-
-balance-=bet;
-towerBetAmount=bet;
-towerRows=[];
-towerLayer=0;
-towerMultiplier=1;
-
-for(let i=0;i<10;i++){
-let c=towerCount();
-towerRows.push({count:c,safe:Math.floor(Math.random()*c)})
-}
-
-towerActive=true;
-document.getElementById("towerMultiplier").textContent="1.00x";
-buildTower();
-
-document.getElementById("towerStart").style.display="none";
-document.getElementById("towerCashout").style.display="block";
-document.getElementById("towerResult").className="result";
-document.getElementById("towerResult").textContent="Choose a tile on layer 1.";
-saveBalance()
-}
-function buildTower(){
-let board=document.getElementById("towerBoard");
-board.innerHTML="";
-
-for(let row=0;row<10;row++){
-let r=document.createElement("div");
-r.className="towerrow";
-r.style.gridTemplateColumns=`repeat(${towerRows[row].count},1fr)`;
-
-for(let t=0;t<towerRows[row].count;t++){
-let b=document.createElement("button");
-b.className="towertile";
-
-if(row!==0){
-b.disabled=true;
-b.style.opacity=".35"
-}
-
-b.onclick=()=>chooseTower(row,t,b);
-r.appendChild(b)
-}
-board.appendChild(r)
-}
-}
-function chooseTower(row,tile,button){
-if(!towerActive||row!==towerLayer)return;
-
-[...document.getElementById("towerBoard").children[row].children].forEach(b=>b.disabled=true);
-
-if(tile===towerRows[row].safe){
-button.classList.add("safe");
-towerLayer++;
-towerMultiplier*=towerStep();
-
-document.getElementById("towerMultiplier").textContent=towerMultiplier.toFixed(2)+"x";
-
-if(towerLayer>=10){
-finishTower()
-}else{
-let next=document.getElementById("towerBoard").children[towerLayer];
-[...next.children].forEach(b=>{
-b.disabled=false;
-b.style.opacity="1"
-});
-document.getElementById("towerResult").textContent="Layer "+towerLayer+" cleared."
-}
-}else{
-button.classList.add("mine");
-towerActive=false;
-document.getElementById("towerResult").className="result loss";
-document.getElementById("towerResult").textContent="Wrong tile. Demo round lost.";
-resetTower()
-}
-}
-function towerCashOut(){
-if(!towerActive)return;
-let payout=Math.floor(towerBetAmount*towerMultiplier);
-balance+=payout;
-towerActive=false;
-document.getElementById("towerResult").className="result win";
-document.getElementById("towerResult").textContent="Cashed out for "+payout.toLocaleString()+" demo credits.";
-resetTower();
-saveBalance()
-}
-function finishTower(){
-let payout=Math.floor(towerBetAmount*towerMultiplier);
-balance+=payout;
-towerActive=false;
-document.getElementById("towerResult").className="result win";
-document.getElementById("towerResult").textContent="Tower completed. "+payout.toLocaleString()+" demo credits awarded.";
-resetTower();
-saveBalance()
-}
-function resetTower(){
-document.getElementById("towerStart").style.display="block";
-document.getElementById("towerCashout").style.display="none"
-}
-
-
-/* =========================
-   MINES
-========================= */
-let minesActive=false,minePositions=[],mineRevealed=0,mineBetAmount=0,mineMultiplierValue=1;
-
-function startMines(){
-let bet=Number(document.getElementById("mineBet").value);
-let count=Number(document.getElementById("mineCount").value);
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance||count<1||count>24){
-document.getElementById("mineResult").textContent="Enter valid demo settings.";
-return
-}
-
-balance-=bet;
-mineBetAmount=bet;
-minePositions=[];
-mineRevealed=0;
-mineMultiplierValue=1;
-
-while(minePositions.length<count){
-let n=Math.floor(Math.random()*25);
-if(!minePositions.includes(n))minePositions.push(n)
-}
-
-minesActive=true;
-buildMineBoard();
-
-document.getElementById("mineStart").style.display="none";
-document.getElementById("mineCashout").style.display="block";
-document.getElementById("mineResult").className="result";
-document.getElementById("mineResult").textContent="Choose a tile.";
-updateMineMultiplier();
-saveBalance()
-}
-function buildMineBoard(){
-let board=document.getElementById("mineBoard");
-board.innerHTML="";
-for(let i=0;i<25;i++){
-let b=document.createElement("button");
-b.className="minetile";
-b.onclick=()=>revealMine(i,b);
-board.appendChild(b)
-}
-}
-function revealMine(i,b){
-if(!minesActive||b.classList.contains("safe")||b.classList.contains("mine"))return;
-
-if(minePositions.includes(i)){
-b.classList.add("mine");
-b.innerHTML='<span class="minesymbol">X</span>';
-revealAllMines();
-minesActive=false;
-document.getElementById("mineResult").className="result loss";
-document.getElementById("mineResult").textContent="Mine hit. Demo round lost.";
-resetMines();
-return
-}
-
-b.classList.add("safe");
-b.innerHTML='<span class="minesymbol">+</span>';
-mineRevealed++;
-updateMineMultiplier();
-document.getElementById("mineResult").textContent=mineRevealed+" safe tile"+(mineRevealed===1?"":"s")+" revealed."
-}
-function updateMineMultiplier(){
-let count=Number(document.getElementById("mineCount").value);
-mineMultiplierValue=Math.pow(1.02+count/50,mineRevealed);
-document.getElementById("mineMultiplier").textContent=mineMultiplierValue.toFixed(2)+"x"
-}
-function revealAllMines(){
-minePositions.forEach(i=>{
-let b=document.getElementById("mineBoard").children[i];
-b.classList.add("mine");
-b.innerHTML='<span class="minesymbol">X</span>'
-})
-}
-function mineCashOut(){
-if(!minesActive||mineRevealed===0)return;
-let payout=Math.floor(mineBetAmount*mineMultiplierValue);
-balance+=payout;
-minesActive=false;
-document.getElementById("mineResult").className="result win";
-document.getElementById("mineResult").textContent="Cashed out for "+payout.toLocaleString()+" demo credits.";
-resetMines();
-saveBalance()
-}
-function resetMines(){
-document.getElementById("mineStart").style.display="block";
-document.getElementById("mineCashout").style.display="none"
-}
-
-
-/* =========================
-   BLACKJACK
-========================= */
-const suits=[
-{symbol:"S",red:false},
-{symbol:"H",red:true},
-{symbol:"D",red:true},
-{symbol:"C",red:false}
-];
-const values=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-
-let deck=[],dealerHand=[],playerHands=[],bjCurrent=0,bjActive=false;
-
-function buildDeck(){
-deck=[];
-suits.forEach(s=>values.forEach(v=>deck.push({value:v,symbol:s.symbol,red:s.red})));
-
-for(let i=deck.length-1;i>0;i--){
-let j=Math.floor(Math.random()*(i+1));
-[deck[i],deck[j]]=[deck[j],deck[i]]
-}
-}
-function drawCard(){return deck.pop()}
-function cardValue(c){
-if(["J","Q","K"].includes(c.value))return 10;
-if(c.value==="A")return 11;
-return Number(c.value)
-}
-function handValue(hand){
-let total=0,aces=0;
-hand.forEach(c=>{
-total+=cardValue(c);
-if(c.value==="A")aces++
-});
-while(total>21&&aces){total-=10;aces--}
-return total
-}
-function isBJ(hand){return hand.length===2&&handValue(hand)===21}
-
-function cardElement(card,hidden=false){
-let e=document.createElement("div");
-e.className="card";
-
-if(hidden){
-e.classList.add("cardback");
-return e
-}
-if(card.red)e.classList.add("red");
-
-e.innerHTML=`
-<div class="cardcorner">${card.value}<br>${card.symbol}</div>
-<div class="cardcenter">${card.symbol}</div>`;
-return e
-}
-function renderDealer(hidden){
-let area=document.getElementById("dealerCards");
-area.innerHTML="";
-dealerHand.forEach((c,i)=>area.appendChild(cardElement(c,hidden&&i===1)))
-}
-function renderHands(){
-let area=document.getElementById("playerHands");
-area.innerHTML="";
-
-playerHands.forEach((h,i)=>{
-let box=document.createElement("div");
-box.className="handbox";
-if(bjActive&&i===bjCurrent)box.classList.add("active");
-
-let title=document.createElement("div");
-title.className="handtitle";
-title.textContent=`HAND ${i+1} — ${handValue(h.cards)}`;
-
-let cards=document.createElement("div");
-cards.className="cards";
-h.cards.forEach(c=>cards.appendChild(cardElement(c)));
-
-box.appendChild(title);
-box.appendChild(cards);
-area.appendChild(box)
-})
-}
-function dealBlackjack(){
-let bet=Number(document.getElementById("blackjackBet").value);
-let count=Number(document.getElementById("blackjackHands").value);
-
-if(!Number.isFinite(bet)||bet<=0){
-showBJError("Enter a valid demo bet.");
-return
-}
-if(bet*count>balance){
-showBJError("Not enough demo credits.");
-return
-}
-
-balance-=bet*count;
-buildDeck();
-
-dealerHand=[drawCard(),drawCard()];
-playerHands=[];
-
-for(let i=0;i<count;i++){
-playerHands.push({
-cards:[drawCard(),drawCard()],
-bet:bet,
-finished:false
-})
-}
-
-bjCurrent=0;
-bjActive=true;
-
-renderDealer(true);
-renderHands();
-
-document.getElementById("blackjackResult").className="result";
-document.getElementById("blackjackResult").textContent="Your turn.";
-enableBJ();
-
-saveBalance();
-
-setTimeout(()=>{
-if(isBJ(dealerHand)){
-finishBJ();
-}else{
-let allBJ=playerHands.every(h=>isBJ(h.cards));
-if(allBJ)finishBJ()
-}
-},700)
-}
-function currentHand(){return playerHands[bjCurrent]}
 function bjHit(){
-if(!bjActive)return;
-
-let h=currentHand();
-h.cards.push(drawCard());
-renderHands();
-
-if(handValue(h.cards)>=21){
-h.finished=true;
-nextBJ()
-}else enableBJ()
+let s=S.g.bj;
+if(!s?.deck||s.done)return;
+s.hands[s.active].push(s.deck.pop());
+save();
+render();
+if(hv(s.hands[s.active])>=21)bjStand()
 }
 function bjStand(){
-if(!bjActive)return;
-currentHand().finished=true;
-nextBJ()
+let s=S.g.bj;
+if(!s||s.done)return;
+if(s.active<s.count-1){
+s.active++;
+render()
+}
+else bjFinish()
 }
 function bjDouble(){
-if(!bjActive)return;
-let h=currentHand();
-
-if(h.cards.length!==2)return;
-
-if(balance<h.bet){
-showBJError("Not enough demo credits to double.");
-return
-}
-
-balance-=h.bet;
-h.bet*=2;
-h.cards.push(drawCard());
-h.finished=true;
-saveBalance();
-renderHands();
-nextBJ()
+let s=S.g.bj;
+if(!s||s.done)return;
+if(!placeBet(s.base,'Blackjack','double'))return;
+s.hands[s.active].push(s.deck.pop());
+if(s.active<s.count-1)s.active++;
+else return bjFinish();
+render()
 }
 function bjSplit(){
-if(!bjActive)return;
-
-let h=currentHand();
-
-if(h.cards.length!==2)return;
-
-if(cardValue(h.cards[0])!==cardValue(h.cards[1])){
-showBJError("The two cards must have the same value to split.");
-return
+let s=S.g.bj;
+if(!s||s.done)return;
+let h=s.hands[s.active];
+if(h.length!==2||h[0].r!==h[1].r)return toast('Split requires a matching pair');
+if(s.count>=3)return toast('Maximum 3 hands');
+if(!placeBet(s.base,'Blackjack','split'))return;
+let second=[h.pop(),s.deck.pop()];
+h.push(s.deck.pop());
+s.hands.splice(s.active+1,0,second);
+s.count++;
+render()
 }
-
-if(balance<h.bet){
-showBJError("Not enough demo credits to split.");
-return
+function bjFinish(){
+let s=S.g.bj;
+if(!s||s.done)return;
+s.done=true;
+while(hv(s.dealer)<17)s.dealer.push(s.deck.pop());
+let d=hv(s.dealer),p=0;
+for(let h of s.hands){
+let v=hv(h);
+if(v<=21&&(d>21||v>d))p+=s.base*2;
+else if(v===d)p+=s.base
 }
-
-balance-=h.bet;
-
-let a=h.cards[0],b=h.cards[1];
-
-playerHands.splice(
-bjCurrent,1,
-{cards:[a,drawCard()],bet:h.bet,finished:false},
-{cards:[b,drawCard()],bet:h.bet,finished:false}
-);
-
-saveBalance();
-renderHands();
-enableBJ()
+if(p){
+S.balance+=p;
+S.wins++;
+S.history.unshift({
+game:'Blackjack',amount:0,outcome:'result',net:p,time:new Date().toLocaleTimeString()
 }
-function nextBJ(){
-renderHands();
-
-let next=playerHands.findIndex((h,i)=>i>bjCurrent&&!h.finished);
-
-if(next!==-1){
-bjCurrent=next;
-renderHands();
-document.getElementById("blackjackResult").textContent="Hand "+(next+1)+": your turn.";
-enableBJ()
-}else finishBJ()
-}
-function finishBJ(){
-bjActive=false;
-
-while(handValue(dealerHand)<17){
-dealerHand.push(drawCard())
-}
-
-renderDealer(false);
-renderHands();
-
-let dealer=handValue(dealerHand);
-let totalWon=0;
-let messages=[];
-
-playerHands.forEach((h,i)=>{
-let player=handValue(h.cards);
-
-if(player>21){
-messages.push(`Hand ${i+1}: bust`);
-return
-}
-
-if(isBJ(h.cards)&&!isBJ(dealerHand)){
-let payout=Math.floor(h.bet*2.5);
-totalWon+=payout;
-messages.push(`Hand ${i+1}: blackjack`);
-return
-}
-
-if(isBJ(dealerHand)){
-messages.push(`Hand ${i+1}: dealer blackjack`);
-return
-}
-
-if(dealer>21||player>dealer){
-totalWon+=h.bet*2;
-messages.push(`Hand ${i+1}: win`)
-}else if(player===dealer){
-totalWon+=h.bet;
-messages.push(`Hand ${i+1}: push`)
-}else{
-messages.push(`Hand ${i+1}: loss`)
-}
-});
-
-balance+=totalWon;
-
-document.getElementById("blackjackResult").className=totalWon>0?"result win":"result loss";
-document.getElementById("blackjackResult").textContent=messages.join(" • ");
-
-disableBJ();
-saveBalance()
-}
-function enableBJ(){
-if(!bjActive)return;
-let h=currentHand();
-
-document.getElementById("hitButton").disabled=false;
-document.getElementById("standButton").disabled=false;
-document.getElementById("doubleButton").disabled=h.cards.length!==2||balance<h.bet;
-document.getElementById("splitButton").disabled=!(
-h.cards.length===2&&cardValue(h.cards[0])===cardValue(h.cards[1])
 )
 }
-function disableBJ(){
-["hitButton","standButton","doubleButton","splitButton"].forEach(id=>{
-document.getElementById(id).disabled=true
-})
-}
-function showBJError(msg){
-let e=document.getElementById("blackjackResult");
-e.className="result loss";
-e.textContent=msg
-}
-document.getElementById("blackjackBet").addEventListener("input",()=>{
-document.getElementById("bjBetDisplay").textContent=Number(document.getElementById("blackjackBet").value||0).toLocaleString()
-});
-document.getElementById("blackjackHands").addEventListener("change",()=>{
-document.getElementById("bjHandsDisplay").textContent=document.getElementById("blackjackHands").value
-});
-
-
-/* =========================
-   FISHING
-========================= */
-let fishSpinning=false;
-
-function fishSpin(type){
-if(fishSpinning)return;
-
-let bet=Number(document.getElementById("fishBetAmount").value);
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-document.getElementById("fishResult").className="result loss";
-document.getElementById("fishResult").textContent="Enter a valid demo amount.";
-return
-}
-
-balance-=bet;
-fishSpinning=true;
-saveBalance();
-
-let wheel=document.getElementById("fishingWheel");
-wheel.style.transition="transform 4s cubic-bezier(.1,.8,.15,1)";
-wheel.style.transform="translate(-50%,-50%) rotate("+(1440+Math.random()*720)+"deg)";
-
+save();
+render();
 setTimeout(()=>{
-let roll=Math.random();
-let chance=type===1.5?.66:type===2.5?.35:.14;
-let won=roll<chance;
-
-if(won){
-let payout=Math.floor(bet*type);
-balance+=payout;
-document.getElementById("fishResult").className="result win";
-document.getElementById("fishResult").textContent="CATCH! +"+payout.toLocaleString()+" demo credits."
-}else{
-document.getElementById("fishResult").className="result loss";
-document.getElementById("fishResult").textContent="The fish got away. Round lost."
+let e=document.getElementById('bjres');
+if(e)e.innerHTML=`<span class="${
+p?'win':'lose'
 }
-
-fishSpinning=false;
-saveBalance()
-},4100)
+">Dealer ${
+d
 }
-
-
-/* =========================
-   LIMBO
-========================= */
-function playLimbo(){
-let bet=Number(document.getElementById("limboBet").value);
-let target=Number(document.getElementById("limboTarget").value);
-let result=document.getElementById("limboResult");
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance||target<1.01){
-result.className="result loss";
-result.textContent="Enter valid settings.";
-return
+· ${
+p?$m(p)+' returned':'Round settled'
 }
-
-balance-=bet;
-
-let raw=1/(1-Math.random());
-let resultNumber=Math.min(raw,1000);
-let progress=Math.min(resultNumber/target*100,100);
-
-document.getElementById("limboNumber").innerHTML=resultNumber.toFixed(2)+"<span>x</span>";
-document.getElementById("limboProgress").style.width=progress+"%";
-
-if(resultNumber>=target){
-let payout=Math.floor(bet*target);
-balance+=payout;
-result.className="result win";
-result.textContent="TARGET HIT — +"+payout.toLocaleString()+" demo credits."
-}else{
-result.className="result loss";
-result.textContent="Target missed at "+resultNumber.toFixed(2)+"x."
+</span>`
 }
-saveBalance()
+,50)
 }
-
-
-/* =========================
-   CRASH
-========================= */
-let crashActive=false,crashBetAmount=0,crashMultiplier=1,crashTimer=null,crashCashed=false;
-
-function startCrash(){
-if(crashActive)return;
-
-let bet=Number(document.getElementById("crashBet").value);
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-document.getElementById("crashResult").className="result loss";
-document.getElementById("crashResult").textContent="Enter a valid demo amount.";
-return
+function fishing(){
+let s=S.g.fish||{
+a:0,target:'blue',last:''
 }
-
-balance-=bet;
-crashBetAmount=bet;
-crashMultiplier=1;
-crashActive=true;
-crashCashed=false;
-
-let crashPoint=1.05+Math.random()*7;
-if(Math.random()<.12)crashPoint=1.01+Math.random()*.7;
-
-document.getElementById("crashStart").style.display="none";
-document.getElementById("crashCash").style.display="block";
-document.getElementById("crashResult").className="result";
-document.getElementById("crashResult").textContent="Multiplier climbing...";
-saveBalance();
-
-let started=performance.now();
-
-crashTimer=setInterval(()=>{
-let elapsed=(performance.now()-started)/1000;
-crashMultiplier=1+elapsed*.55+elapsed*elapsed*.055;
-
-document.getElementById("crashMult").textContent=crashMultiplier.toFixed(2)+"x";
-
-if(crashMultiplier>=crashPoint){
-clearInterval(crashTimer);
-crashActive=false;
-document.getElementById("crashCash").style.display="none";
-document.getElementById("crashStart").style.display="block";
-document.getElementById("crashResult").className="result loss";
-document.getElementById("crashResult").textContent="CRASHED at "+crashPoint.toFixed(2)+"x.";
+;
+S.g.fish=s;
+return wrap(head('Fishing','A detailed white-and-blue fishing wheel. Your catch animation only happens when the chosen fish lands.')+`<div class="shell">${
+controls(`<button class="btn primary" onclick="fishSpin()">Spin</button>`)
 }
-},50)
+<div class="fisharena">
+  <div class="cloud c1">
+  </div>
+  <div class="cloud c2">
+  </div>
+  <div class="pointer">
+  </div>
+  <div id="fw" class="wheel ${
+    s.catch?'catch':''
+    }
+    " style="transform:translate(-50%,-50%) rotate(${
+    s.a
+    }
+    deg)">
+  </div>
+  <div class="center">PLACE YOUR BETS<small>${
+    s.last||'SELECT A FISH BELOW'
+    }
+  </small>
+</div>
+<div class="fishbuttons">
+  <button class="blue" onclick="fishPick('blue')">LIL' BLUES · 1.50x<br>
+    <small>MAX $100</small>
+  </button>
+  <button class="orange" onclick="fishPick('orange')">BIG ORANGES · 2.50x<br>
+    <small>MAX $250</small>
+  </button>
+  <button class="red" onclick="fishPick('red')">HUGE REDS · 10.00x<br>
+    <small>MAX $1000</small>
+  </button>
+</div>
+</div>
+</div>`)
 }
-function cashCrash(){
-if(!crashActive||crashCashed)return;
-
-let auto=Number(document.getElementById("crashAuto").value);
-
-if(crashMultiplier>=auto){
-document.getElementById("crashResult").textContent="Already past the selected auto cashout.";
-return
+function fishPick(t){
+S.g.fish.target=t;
+S.g.fish.catch=false;
+render()
 }
-
-clearInterval(crashTimer);
-crashActive=false;
-crashCashed=true;
-
-let payout=Math.floor(crashBetAmount*crashMultiplier);
-balance+=payout;
-
-document.getElementById("crashCash").style.display="none";
-document.getElementById("crashStart").style.display="block";
-document.getElementById("crashResult").className="result win";
-document.getElementById("crashResult").textContent="CASHED OUT at "+crashMultiplier.toFixed(2)+"x — +"+payout.toLocaleString()+" credits.";
-saveBalance()
+function fishSpin(){
+let s=S.g.fish,n=+document.getElementById('bet').value||1,max={
+blue:100,orange:250,red:1000
 }
-
-
-/* =========================
-   ROULETTE
-========================= */
-document.getElementById("rouletteType").addEventListener("change",e=>{
-document.getElementById("rouletteNumberBox").style.display=e.target.value==="number"?"block":"none"
-});
-
-function rouletteColor(n){
-if(n===0)return"green";
-let reds=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
-return reds.includes(n)?"red":"black"
+[s.target];
+if(n>max)return toast('Maximum bet is '+$m(max));
+if(!placeBet(n,'Fishing','spin'))return;
+let idx={
+blue:0,orange:1,red:2
 }
-function spinRoulette(){
-let bet=Number(document.getElementById("rouletteBet").value);
-let type=document.getElementById("rouletteType").value;
-let chosen=Number(document.getElementById("rouletteNumber").value);
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-document.getElementById("rouletteResult").className="result loss";
-document.getElementById("rouletteResult").textContent="Enter a valid demo amount.";
-return
-}
-
-balance-=bet;
-
-let n=Math.floor(Math.random()*37);
-let color=rouletteColor(n);
-let won=false,mult=0;
-
-if(type==="red"&&color==="red"){won=true;mult=2}
-if(type==="black"&&color==="black"){won=true;mult=2}
-if(type==="even"&&n!==0&&n%2===0){won=true;mult=2}
-if(type==="odd"&&n%2===1){won=true;mult=2}
-if(type==="number"&&n===chosen){won=true;mult=36}
-
-let wheel=document.getElementById("rouletteWheel");
-wheel.style.transform="rotate("+(1080+Math.random()*1080)+"deg)";
-
+[s.target]+Math.floor(Math.random()*8)*3;
+s.a+=1440-(s.a%360)+(360-(idx*15+7.5));
+s.spin=true;
+save();
+render();
 setTimeout(()=>{
-if(won){
-let payout=bet*mult;
-balance+=payout;
-document.getElementById("rouletteResult").className="result win";
-document.getElementById("rouletteResult").textContent="Result: "+n+" "+color.toUpperCase()+" — WIN +"+payout.toLocaleString()+" credits."
-}else{
-document.getElementById("rouletteResult").className="result loss";
-document.getElementById("rouletteResult").textContent="Result: "+n+" "+color.toUpperCase()+" — LOSS."
+let win=idx%3==={
+blue:0,orange:1,red:2
 }
-saveBalance()
-},3100)
+[s.target],mul={
+blue:1.5,orange:2.5,red:10
 }
-
-
-/* =========================
-   BACCARAT
-========================= */
-function baccaratDrawCard(){
-let vals=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-let suits2=["S","H","D","C"];
-let v=vals[Math.floor(Math.random()*vals.length)];
-let s=suits2[Math.floor(Math.random()*suits2.length)];
-return{
-value:v,
-symbol:s,
-red:s==="H"||s==="D"
+[s.target];
+s.spin=false;
+s.catch=win;
+s.last=win?'CATCH · '+$m(n*mul):'MISS';
+if(win)pay(n*mul,'Fishing','catch');
+save();
+render()
 }
+,4550)
 }
-function baccaratValue(hand){
-let total=0;
-hand.forEach(c=>{
-if(["10","J","Q","K"].includes(c.value))total+=0;
-else if(c.value==="A")total+=1;
-else total+=Number(c.value)
-});
-return total%10
+function dice(){
+return wrap(head('Dice','0–100 slider. The farther you push toward a lower-probability zone, the higher the multiplier.')+`<div class="shell">${
+controls()
 }
-function renderBacHand(id,hand){
-let el=document.getElementById(id);
-el.innerHTML="";
-hand.forEach(c=>el.appendChild(cardElement(c)))
+<div class="dice">
+  <div id="dn" class="dnum">50</div>
+  <div id="dm" class="multi">0.96x</div>
+  <input id="dr" class="slider" type="range" min="1" max="99" value="50" oninput="du()">
+    <div style="display:flex;
+      justify-content:space-between;
+      color:#8997aa;
+      font-size:12px">
+      <span>0</span>
+      <span id="dc">96.0% win chance</span>
+      <span>100</span>
+    </div>
+    <div style="text-align:center;
+      margin-top:18px">
+      <button class="btn primary" onclick="diceRoll()">Roll</button>
+    </div>
+  </div>
+  <div id="dres" class="result">
+  </div>
+</div>`)
 }
-function dealBaccarat(){
-let bet=Number(document.getElementById("bacBet").value);
-let type=document.getElementById("bacType").value;
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-document.getElementById("bacResult").className="result loss";
-document.getElementById("bacResult").textContent="Enter a valid demo amount.";
+function du(){
+let x=+document.getElementById('dr').value,ch=Math.max(1,100-Math.abs(50-x)*2),m=.96*100/ch;
+document.getElementById('dn').textContent=x;
+document.getElementById('dc').textContent=ch.toFixed(1)+'% win chance';
+document.getElementById('dm').textContent=m.toFixed(2)+'x'
+}
+function diceRoll(){
+let n=+document.getElementById('bet').value||1,x=+document.getElementById('dr').value,ch=Math.max(1,100-Math.abs(50-x)*2),m=.96*100/ch;
+if(!placeBet(n,'Dice','roll'))return;
+let r=Math.random()*100;
+if(r<=ch){
+let p=n*m;
+pay(p,'Dice','win');
+dres.innerHTML=`<span class="win">${
+r.toFixed(2)
+}
+· WIN · ${
+m.toFixed(2)
+}
+x · ${
+$m(p)
+}
+</span>`
+}
+else dres.innerHTML=`<span class="lose">${
+r.toFixed(2)
+}
+· LOSS</span>`
+}
+function towers(){
+let s=S.g.t||{
+d:'easy',layer:0,started:false,alive:true
+}
+;
+S.g.t=s;
+return wrap(head('Towers','10 layers. Easy has 4 rows, Medium 3, Hard 2. Safer lanes grow slower.')+`<div class="shell">${
+controls(`<button class="btn ${
+s.d==='easy'?'primary':'secondary'
+}
+" onclick="td('easy')">Easy · 4</button>
+<button class="btn ${
+  s.d==='mid'?'primary':'secondary'
+  }
+  " onclick="td('mid')">Medium · 3</button>
+  <button class="btn ${
+    s.d==='hard'?'primary':'secondary'
+    }
+    " onclick="td('hard')">Hard · 2</button>`)
+    }
+    <div class="stats">
+      <div class="stat">Layer <b>${
+        s.layer
+        }
+        /10</b>
+      </div>
+      <div class="stat">Multiplier <b>${
+        tm(s).toFixed(2)
+        }
+        x</b>
+      </div>
+    </div>
+    <div class="tower">${
+      Array.from({
+      length:40
+      }
+      ,(_,i)=>`<div class="cell">${
+      i+1
+      }
+    </div>`).join('')
+    }
+  </div>
+  <div style="text-align:center">
+    <button class="btn primary" onclick="tc()">Climb</button>
+    <button class="btn secondary" onclick="tco()">Cash Out</button>
+    <button class="btn ghost" onclick="S.g.t={
+      d:S.g.t.d,layer:0,started:false,alive:true
+      }
+      ;
+      render()">New Tower</button>
+    </div>
+    <div id="tres" class="result">
+    </div>
+  </div>`)
+  }
+  function td(d){
+  S.g.t={
+  d,layer:0,started:false,alive:true
+  }
+  ;
+  render()
+  }
+  function tm(s){
+  return Math.pow({
+  easy:1.45,mid:1.85,hard:2.65
+  }
+  [s.d],s.layer)
+  }
+  function tc(){
+  let s=S.g.t,n=+document.getElementById('bet').value||1;
+  if(!s.started){
+  if(!placeBet(n,'Towers','start'))return;
+  s.started=true;
+  s.n=n
+  }
+  if(!s.alive||s.layer>=10)return;
+  let rows={
+  easy:4,mid:3,hard:2
+  }
+  [s.d];
+  if(Math.floor(Math.random()*rows)===0){
+  s.alive=false;
+  save();
+  document.getElementById('tres').innerHTML='<span class="lose">Danger row hit.</span>';
+  return
+  }
+  if(++s.layer>=10)toast('Top reached');
+  save();
+  render()
+  }
+  function tco(){
+  let s=S.g.t;
+  if(!s.started||!s.alive||!s.layer)return toast('Climb first');
+  let p=s.n*tm(s);
+  pay(p,'Towers','cashout');
+  s.started=false;
+  toast('Cashed out '+$m(p));
+  render()
+  }
+  function mines(){
+  let s=S.g.m||{
+  on:false,re:[],mi:[],mult:1
+  }
+  ;
+  S.g.m=s;
+  return wrap(head('Mines','Reveal safe tiles and cash out before you hit a hidden mine.')+`<div class="shell">${
+  controls(`<select id="mc">
+  <option>3</option>
+  <option selected>5</option>
+  <option>8</option>
+  <option>12</option>
+</select>
+<button class="btn primary" onclick="ms()">New Round</button>
+<button class="btn secondary" onclick="mco()">Cash Out</button>`)
+  }
+  <div class="stats">
+    <div class="stat">Multiplier <b>${
+      s.mult.toFixed(2)
+      }
+      x</b>
+    </div>
+    <div class="stat">Safe picks <b>${
+      s.re.length
+      }
+    </b>
+  </div>
+</div>
+<div class="mine">${
+  Array.from({
+  length:25
+  }
+  ,(_,i)=>`<button class="mcell ${
+  s.re.includes(i)?(s.mi.includes(i)?'boom':'safe'):''
+  }
+  " onclick="mp(${
+  i
+  }
+  )">
+</button>`).join('')
+}
+</div>
+</div>`)
+}
+function ms(){
+let n=+document.getElementById('bet').value||1,c=+mc.value;
+if(!placeBet(n,'Mines','start'))return;
+let a=[...Array(25).keys()].sort(()=>Math.random()-.5);
+S.g.m={
+on:true,re:[],mi:a.slice(0,c),mult:1,n
+}
+;
+save();
+render()
+}
+function mp(i){
+let s=S.g.m;
+if(!s.on||s.re.includes(i))return;
+s.re.push(i);
+if(s.mi.includes(i)){
+s.on=false;
+save();
+toast('Mine hit');
+render();
 return
 }
-
-balance-=bet;
-
-let player=[baccaratDrawCard(),baccaratDrawCard()];
-let banker=[baccaratDrawCard(),baccaratDrawCard()];
-
-let ps=baccaratValue(player);
-let bs=baccaratValue(banker);
-
-if(ps<=5)player.push(baccaratDrawCard());
-if(bs<=5)banker.push(baccaratDrawCard());
-
-ps=baccaratValue(player);
-bs=baccaratValue(banker);
-
-renderBacHand("bacPlayer",player);
-renderBacHand("bacBanker",banker);
-
-document.getElementById("bacPlayerScore").textContent=ps;
-document.getElementById("bacBankerScore").textContent=bs;
-
-let winner=ps>bs?"player":bs>ps?"banker":"tie";
-let won=winner===type;
-let mult=type==="player"?2:type==="banker"?1.95:9;
-
-if(won){
-let payout=Math.floor(bet*mult);
-balance+=payout;
-document.getElementById("bacResult").className="result win";
-document.getElementById("bacResult").textContent=winner.toUpperCase()+" WINS — +"+payout.toLocaleString()+" credits."
-}else{
-document.getElementById("bacResult").className="result loss";
-document.getElementById("bacResult").textContent=winner.toUpperCase()+" WINS — BET LOST."
+s.mult*=1.15;
+save();
+render()
 }
-saveBalance()
+function mco(){
+let s=S.g.m;
+if(!s.on||!s.re.length)return toast('Reveal a safe tile first');
+let p=s.n*s.mult;
+pay(p,'Mines','cashout');
+s.on=false;
+render()
 }
-
-
-/* =========================
-   PLINKO
-========================= */
-function buildPlinko(){
-let board=document.getElementById("plinkoBoard");
-if(board.dataset.ready==="1")return;
-
-board.innerHTML="";
-board.dataset.ready="1";
-
-for(let row=0;row<9;row++){
-let count=7;
-for(let col=0;col<count;col++){
-let p=document.createElement("i");
-p.className="peg";
-p.style.left=(18+col*10+(row%2?5:0))+"%";
-p.style.top=(10+row*9)+"%";
-board.appendChild(p)
+function limbo(){
+return wrap(head('Limbo','Choose a target multiplier and beat the random roll.')+`<div class="shell">${
+controls('<select id="lt">
+<option>1.20</option>
+<option>1.50</option>
+<option>2.00</option>
+<option>3.00</option>
+<option>5.00</option>
+<option>10.00</option>
+<option>25.00</option>
+<option>100.00</option>
+</select>')
 }
+<div id="lr" style="font-size:80px;
+  text-align:center;
+  font-weight:1000;
+  padding:65px;
+  color:var(--purple)">1.00x</div>
+  <div style="text-align:center">
+    <button class="btn primary" onclick="lr()">Roll Limbo</button>
+  </div>
+</div>`)
 }
-
-let slots=document.createElement("div");
-slots.className="slots";
-for(let i=0;i<9;i++){
-let s=document.createElement("div");
-s.className="slot";
-s.textContent=[.5,.8,1,1.5,5,1.5,1,.8,.5][i]+"x";
-slots.appendChild(s)
+function lr(){
+let n=+document.getElementById('bet').value||1,t=+document.getElementById('lt').value;
+if(!placeBet(n,'Limbo','roll'))return;
+let r=1/(1-Math.random()*.999);
+document.getElementById('lr').textContent=Math.min(r,1000).toFixed(2)+'x';
+if(r>=t)pay(n*t,'Limbo','win');
+save()
 }
-board.appendChild(slots)
+function crash(){
+return wrap(head('Crash','Start a flight and cash out before the multiplier reaches its crash point.')+`<div class="shell">${
+controls()
 }
-function dropPlinko(){
-let bet=Number(document.getElementById("plinkoBet").value);
-let risk=document.getElementById("plinkoRisk").value;
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-document.getElementById("plinkoResult").className="result loss";
-document.getElementById("plinkoResult").textContent="Enter a valid demo amount.";
+<div class="crash">
+  <div class="line">
+  </div>
+  <div id="cm" class="cm">1.00x</div>
+</div>
+<div style="text-align:center;
+  margin-top:15px">
+  <button class="btn primary" onclick="cs()">Start</button>
+  <button class="btn secondary" onclick="cco()">Cash Out</button>
+</div>
+</div>`)
+}
+function cs(){
+let n=+document.getElementById('bet').value||1;
+if(!placeBet(n,'Crash','start'))return;
+let s={
+run:true,n,m:1,cr:1.2+Math.random()*9
+}
+;
+S.g.c=s;
+let st=performance.now();
+function f(t){
+if(!s.run)return;
+s.m=Math.min(s.cr-.01,Math.pow(1.00055,t-st));
+document.getElementById('cm').textContent=s.m.toFixed(2)+'x';
+if(s.m>=s.cr-.01){
+s.run=false;
+document.getElementById('cm').textContent=s.cr.toFixed(2)+'x';
+document.getElementById('cm').classList.add('bad');
+toast('Crashed at '+s.cr.toFixed(2)+'x');
 return
 }
-
-balance-=bet;
-buildPlinko();
-
-let ball=document.querySelector(".plinkoball");
-if(!ball){
-ball=document.createElement("div");
-ball.className="plinkoball";
-document.getElementById("plinkoBoard").appendChild(ball)
+requestAnimationFrame(f)
 }
-
-ball.style.left="50%";
-ball.style.top="5px";
-
-let path=[];
-let x=50;
-
-for(let row=0;row<18;row++){
-x+=(Math.random()-.5)*(risk==="high"?12:risk==="medium"?8:5);
-x=Math.max(5,Math.min(95,x));
-path.push({x:x,y:5+row*4.7})
+requestAnimationFrame(f)
 }
-
-let finalX=x;
-let slotIndex=Math.max(0,Math.min(8,Math.floor(finalX/11)));
-let multipliers=risk==="high"
-?[.2,.5,.8,1,10,1,.8,.5,.2]
-:risk==="medium"
-?[.4,.7,1,1.5,4,1.5,1,.7,.4]
-:[.5,.8,1,1.5,2,1.5,1,.8,.5];
-
-let duration=1800;
-ball.animate(
-path.map(p=>({left:p.x+"%",top:p.y+"%"})),
-{duration:duration,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"}
-);
-
+function cco(){
+let s=S.g.c;
+if(!s?.run)return toast('No active flight');
+s.run=false;
+pay(s.n*s.m,'Crash','cashout');
+render()
+}
+function roulette(){
+return wrap(head('Roulette','Clean virtual roulette with red, black and green outcomes.')+`<div class="shell">${
+controls('<select id="rp">
+<option value="red">Red · 2x</option>
+<option value="black">Black · 2x</option>
+<option value="green">Green · 14x</option>
+</select>')
+}
+<div class="roulette">
+  <div id="rw" class="rw">
+  </div>
+</div>
+<div style="text-align:center">
+  <button class="btn primary" onclick="rouletteSpin()">Spin</button>
+</div>
+<div id="rr" class="result">
+</div>
+</div>`)
+}
+function rouletteSpin(){
+let n=+document.getElementById('bet').value||1,p=rp.value;
+if(!placeBet(n,'Roulette','spin'))return;
+let idx=Math.floor(Math.random()*37);
+document.getElementById('rw').style.transform=`rotate(${
+1440+idx*9.73
+}
+deg)`;
 setTimeout(()=>{
-let mult=multipliers[slotIndex];
-let payout=Math.floor(bet*mult);
-balance+=payout;
-
-document.getElementById("plinkoResult").className=payout>=bet?"result win":"result loss";
-document.getElementById("plinkoResult").textContent="Ball landed at "+mult+"x — "+(payout>=bet?"+":"")+payout.toLocaleString()+" credits.";
-saveBalance()
-},duration+100)
+let o=idx===0?'green':idx%2?'red':'black';
+let m=o==='green'?14:2;
+if(o===p){
+let x=n*m;
+pay(x,'Roulette',o);
+document.getElementById('rr').innerHTML=`<span class="win">${
+o.toUpperCase()
 }
-
-
-/* =========================
-   KENO
-========================= */
-let kenoSelected=[];
-
-function buildKeno(){
-let board=document.getElementById("kenoBoard");
-if(board.dataset.ready==="1")return;
-
-board.dataset.ready="1";
-
-for(let i=1;i<=40;i++){
-let b=document.createElement("button");
-b.className="kenonumber";
-b.textContent=i;
-
-b.onclick=()=>{
-if(kenoSelected.includes(i)){
-kenoSelected=kenoSelected.filter(n=>n!==i);
-b.classList.remove("selected")
-}else{
-if(kenoSelected.length>=10)return;
-kenoSelected.push(i);
-b.classList.add("selected")
+· WIN · ${
+$m(x)
 }
-
-document.getElementById("kenoPickInfo").value=kenoSelected.length+" / 10 selected";
-};
-
-board.appendChild(b)
+</span>`
 }
+else document.getElementById('rr').innerHTML=`<span class="lose">${
+o.toUpperCase()
 }
-function playKeno(){
-if(kenoSelected.length===0){
-document.getElementById("kenoResult").className="result loss";
-document.getElementById("kenoResult").textContent="Select at least one number.";
+· LOSS</span>`
+}
+,4100)
+}
+function baccarat(){
+let s=S.g.b||{
+p:[],b:[],last:''
+}
+;
+S.g.b=s;
+return wrap(head('Baccarat','Player, Banker or Tie. Cards are dealt one-by-one.')+`<div class="shell">${
+controls('<select id="bp">
+<option value="player">Player · 2x</option>
+<option value="banker">Banker · 1.95x</option>
+<option value="tie">Tie · 9x</option>
+</select>')
+}
+<div class="felt">
+  <div class="players" style="margin-top:0">
+    <div class="hand">
+      <div class="label">PLAYER · ${
+        bv(s.p)
+        }
+      </div>
+      <div class="cards">${
+        s.p.map(cv).join('')
+        }
+      </div>
+    </div>
+    <div class="hand">
+      <div class="label">BANKER · ${
+        bv(s.b)
+        }
+      </div>
+      <div class="cards">${
+        s.b.map(cv).join('')
+        }
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;
+    margin-top:22px">
+    <button class="btn primary" onclick="bd()">Deal</button>
+  </div>
+  <div class="result">${
+    s.last
+    }
+  </div>
+</div>
+</div>`)
+}
+function bv(h){
+return h.reduce((a,c)=>a+Math.min(10,val(c)),0)%10
+}
+function bd(){
+let n=+document.getElementById('bet').value||1,pick=bp.value;
+if(!placeBet(n,'Baccarat','deal'))return;
+let d=deck(),p=[d.pop(),d.pop()],b=[d.pop(),d.pop()];
+let pv=bv(p),bv2=bv(b);
+if(pv<6)p.push(d.pop());
+if(bv(b)<6)b.push(d.pop());
+pv=bv(p);
+bv2=bv(b);
+let o=pv>bv2?'player':bv2>pv?'banker':'tie';
+if(o===pick)pay(n*{
+player:2,banker:1.95,tie:9
+}
+[o],'Baccarat','win');
+S.g.b={
+p,b,last:o.toUpperCase()+(o===pick?' · WIN':' · LOSS')
+}
+;
+save();
+render()
+}
+function plinko(){
+return wrap(head('Plinko','12 rows of pegs with a clear multiplier lane at the bottom.')+`<div class="shell">${
+controls()
+}
+<div id="pb" class="plinko">${
+  ph()
+  }
+</div>
+<div style="text-align:center">
+  <button class="btn primary" onclick="pd()">Drop Ball</button>
+</div>
+<div id="pr" class="result">
+</div>
+</div>`)
+}
+function ph(){
+let h='';
+for(let r=0;
+r<12;
+r++){
+let c=r+2;
+for(let j=0;
+j<c;
+j++)h+=`<i class="peg" style="left:${
+50+(j-(c-1)/2)*5.2
+}
+%;
+top:${
+5+r*7.1
+}
+%">
+</i>`
+}
+let m=[.2,.5,.8,1,1.5,2,3,5,3,2,1.5,1,.8,.5,.2],w=100/m.length;
+return h+m.map((x,i)=>`<div class="slot" style="left:${
+i*w
+}
+%;
+width:${
+w
+}
+%">${
+x
+}
+x</div>`).join('')
+}
+function pd(){
+let n=+document.getElementById('bet').value||1;
+if(!placeBet(n,'Plinko','drop'))return;
+let b=document.createElement('i');
+b.className='ball';
+b.style.left='50%';
+b.style.top='-20px';
+document.getElementById('pb').appendChild(b);
+let x=50,y=2,path=[];
+for(let i=0;
+i<12;
+i++){
+x+=Math.random()<.5?-5.2:5.2;
+x=Math.max(8,Math.min(92,x));
+y+=7.1;
+path.push([x,y])
+}
+let i=0,t=setInterval(()=>{
+if(i>=path.length){
+clearInterval(t);
+let ix=Math.max(0,Math.min(14,Math.round((x-8)/(84/14)))),m=[.2,.5,.8,1,1.5,2,3,5,3,2,1.5,1,.8,.5,.2][ix],p=n*m;
+if(m>=1)pay(p,'Plinko',m+'x');
+document.getElementById('pr').innerHTML=`<span class="${
+m>=1?'win':'lose'
+}
+">${
+m.toFixed(2)
+}
+x · ${
+$m(p)
+}
+</span>`;
+setTimeout(()=>b.remove(),300);
 return
 }
-
-let bet=Number(document.getElementById("kenoBet").value);
-
-if(!Number.isFinite(bet)||bet<=0||bet>balance){
-document.getElementById("kenoResult").className="result loss";
-document.getElementById("kenoResult").textContent="Enter a valid demo amount.";
-return
+b.style.left=path[i][0]+'%';
+b.style.top=path[i][1]+'%';
+i++
 }
-
-balance-=bet;
-
-let draw=[];
-while(draw.length<20){
-let n=1+Math.floor(Math.random()*40);
-if(!draw.includes(n))draw.push(n)
+,180)
 }
-
-let drawArea=document.getElementById("kenoDraw");
-drawArea.innerHTML="";
-
-draw.forEach((n,i)=>{
-setTimeout(()=>{
-let ball=document.createElement("div");
-ball.className="kenoball";
-ball.textContent=n;
-drawArea.appendChild(ball);
-
-let b=document.querySelectorAll(".kenonumber")[n-1];
-b.classList.add("hit")
-},i*90)
-});
-
-let hits=kenoSelected.filter(n=>draw.includes(n)).length;
-let payouts={
-1:0,2:1.5,3:3,4:6,5:12,6:25,7:50,8:100,9:250,10:500
-};
-let mult=payouts[hits]||0;
-
-setTimeout(()=>{
-if(mult>0){
-let payout=Math.floor(bet*mult);
-balance+=payout;
-document.getElementById("kenoResult").className="result win";
-document.getElementById("kenoResult").textContent=hits+" hits — "+mult+"x — +"+payout.toLocaleString()+" credits."
-}else{
-document.getElementById("kenoResult").className="result loss";
-document.getElementById("kenoResult").textContent=hits+" hits — no payout this round."
+function keno(){
+let s=S.g.k||{
+sel:[],draw:[]
 }
-saveBalance()
-},2000)
+;
+S.g.k=s;
+return wrap(head('Keno','Pick up to 10 numbers from 1–40, then draw 10.')+`<div class="shell">${
+controls()
 }
-
-buildKeno();
-buildPlinko();
-
-document.getElementById("bjBetDisplay").textContent="100";
-document.getElementById("bjHandsDisplay").textContent="1";
+<div class="keno">${
+  Array.from({
+  length:40
+  }
+  ,(_,i)=>`<button class="kb ${
+  s.sel.includes(i+1)?'sel':''
+  }
+  ${
+  s.draw.includes(i+1)?'hit':''
+  }
+  " onclick="kp(${
+  i+1
+  }
+  )">${
+  i+1
+  }
+</button>`).join('')
+}
+</div>
+<div style="text-align:center">
+  <button class="btn primary" onclick="kd()">Draw 10</button>
+  <button class="btn ghost" onclick="S.g.k={
+    sel:[],draw:[]
+    }
+    ;
+    render()">Clear</button>
+  </div>
+</div>`)
+}
+function kp(n){
+let s=S.g.k;
+if(s.sel.includes(n))s.sel=s.sel.filter(x=>x!==n);
+else if(s.sel.length<10)s.sel.push(n);
+else return toast('Maximum 10 numbers');
+render()
+}
+function kd(){
+let s=S.g,n=+document.getElementById('bet').value||1;
+if(!s.sel.length)return toast('Pick at least 1 number');
+if(!placeBet(n,'Keno','draw'))return;
+s.draw=[...Array(40).keys()].map(x=>x+1).sort(()=>Math.random()-.5).slice(0,10);
+let h=s.sel.filter(x=>s.draw.includes(x)).length,m=[0,0,0,1,2,4,8,15,30,75,250][h]||0;
+if(m)pay(n*m,'Keno',h+' hits');
+save();
+render()
+}
+function login(){
+return `<div class="authwrap">
+<div class="auth">
+  <div class="logo">Flip<i>za</i>
+</div>
+<h1>Demo Login</h1>
+<p>Create a local demo profile. This does not connect to a real casino, wallet or payment system.</p>
+<input id="name" maxlength="20" placeholder="Username">
+  <button class="btn primary" style="width:100%" onclick="loginGo()">Enter Demo</button>
+</div>
+</div>`
+}
+function loginGo(){
+let n=document.getElementById('name').value.trim();
+if(!n)return toast('Enter a username');
+S.user={
+name:n
+}
+;
+save();
+render()
+}
+function profile(){
+let r=rk(),i=ranks.findIndex(x=>x[0]===r[0]);
+let rows=S.history.length?S.history.map(h=>`<div class="hr">
+<span>
+  <b>${
+    esc(h.game)
+    }
+  </b>
+  <br>
+    <span style="color:var(--muted)">${
+      esc(h.outcome)
+      }
+      · ${
+      h.time
+      }
+    </span>
+  </span>
+  <span>${
+    $m(h.amount)
+    }
+  </span>
+  <span class="${
+    h.net>=0?'win':'lose'
+    }
+    ">${
+    h.net>=0?'+':''
+    }
+    ${
+    $m(h.net)
+    }
+  </span>
+  <span>${
+    h.net>=0?'WIN':'LOSS'
+    }
+  </span>
+</div>`).join(''):'<p style="color:var(--muted)">No demo bets yet.</p>';
+let next=i===5?'MAX':$m(ranks[i+1][1]-S.wagered)+' more';
+return wrap(head('Profile','Account overview, vault, rank progression and demo bet history.')+`<div class="profile">
+<aside class="side">
+  <div class="avatar">${
+    S.user?esc(S.user.name[0].toUpperCase()):'F'
+    }
+  </div>
+  <h2>${
+    S.user?esc(S.user.name):'Demo Player'
+    }
+  </h2>
+  <div class="rank ${
+    r[2]
+    }
+    ">${
+    r[0]
+    }
+  </div>
+  <p style="color:var(--muted);
+    font-size:12px">Rank threshold: ${
+    $m(r[1])
+    }
+    wagered</p>
+    <button class="btn secondary" style="width:100%" onclick="vd()">Move $10 to Vault</button>
+    <button class="btn ghost" style="width:100%;
+      margin-top:8px" onclick="vw()">Withdraw Vault</button>
+      <button class="btn danger" style="width:100%;
+        margin-top:18px" onclick="resetD()">Reset Demo</button>
+        <button class="btn ghost" style="width:100%;
+          margin-top:8px" onclick="S.user=null;
+          localStorage.removeItem('flipzaUser');
+          render()">Log Out</button>
+        </aside>
+        <section class="pmain">
+          <div class="statgrid">
+            <div class="sc">Total wagered<b>${
+              $m(S.wagered)
+              }
+            </b>
+          </div>
+          <div class="sc">Rank<b>${
+            r[0]
+            }
+          </b>
+        </div>
+        <div class="sc">Bets<b>${
+          S.bets
+          }
+        </b>
+      </div>
+      <div class="sc">Wins<b>${
+        S.wins
+        }
+      </b>
+    </div>
+  </div>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat">Balance <b>${
+      $m(S.balance)
+      }
+    </b>
+  </div>
+  <div class="stat">Vault <b>${
+    $m(S.vault)
+    }
+  </b>
+</div>
+<div class="stat">Next rank <b>${
+  next
+  }
+</b>
+</div>
+</div>
+<div class="history">
+  <h3>Bet History</h3>${
+    rows
+    }
+  </div>
+</section>
+</div>`)
+}
+function vd(){
+if(S.balance<10)return toast('Need $10');
+S.balance-=10;
+S.vault+=10;
+save();
+render()
+}
+function vw(){
+S.balance+=S.vault;
+S.vault=0;
+save();
+render()
+}
+function resetD(){
+S.balance=100;
+S.wagered=S.bets=S.wins=S.vault=0;
+S.history=[];
+save();
+toast('Demo reset to $100');
+render()
+}
+const fn={
+home,blackjack,fishing,dice,towers,mines,limbo,crash,roulette,baccarat,plinko,keno,profile
+}
+;
+function render(){
+document.getElementById('app').innerHTML=S.user?fn[S.route]():login()
+}
+render();
 </script>
-
 </body>
 </html>
